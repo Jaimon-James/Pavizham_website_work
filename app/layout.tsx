@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Big_Shoulders, Karla } from "next/font/google";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
 
 const bigShouldersDisplay = Big_Shoulders({
@@ -24,10 +26,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bigShouldersDisplay.variable} ${karla.variable} h-full antialiased`}
+      className={`${bigShouldersDisplay.variable} ${karla.variable} h-full overflow-x-hidden antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg text-ink">
+        <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );
