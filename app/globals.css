@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/*
+  Design tokens sourced from docs/design-reference.html.
+  Light values live on :root; the dark equivalents are swapped in under
+  prefers-color-scheme so every `dark:` Tailwind utility follows the same
+  palette as the approved mockup.
+*/
+:root {
+  --color-bg: #f7f3e6;
+  --color-surface: #ffffff;
+  --color-ink: #1e2a18;
+  --color-ink-soft: #4c5a44;
+  --color-brand: #2e6b3e;
+  --color-brand-dark: #1f4a2a;
+  --color-gold: #c79a2e;
+  --color-terracotta: #b1552e;
+  --color-sage: #e7efdd;
+  --color-sand: #f3e7c9;
+  --color-clay: #f4e0d2;
+  --color-line: rgba(30, 42, 24, 0.14);
+  --color-on-brand: #fbf8ef;
+  --color-header-bg: rgba(247, 243, 230, 0.86);
+  --color-footer-bg: #141c0e;
+  --color-footer-ink: #f4f1e4;
+  --color-footer-line: rgba(244, 241, 228, 0.16);
+  --color-footer-muted: rgba(244, 241, 228, 0.78);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #121a0f;
+    --color-surface: #1b2416;
+    --color-ink: #f1eedd;
+    --color-ink-soft: #c6d0ba;
+    --color-brand: #72b77c;
+    --color-brand-dark: #4c8c57;
+    --color-gold: #e3c25c;
+    --color-terracotta: #e1875a;
+    --color-sage: #20301f;
+    --color-sand: #2b2717;
+    --color-clay: #2d2017;
+    --color-line: rgba(241, 238, 221, 0.16);
+    --color-on-brand: #0e140b;
+    --color-header-bg: rgba(18, 26, 15, 0.84);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-brand: var(--color-brand);
+  --color-brand-dark: var(--color-brand-dark);
+  --color-gold: var(--color-gold);
+  --color-terracotta: var(--color-terracotta);
+  --color-sage: var(--color-sage);
+  --color-sand: var(--color-sand);
+  --color-clay: var(--color-clay);
+  --color-line: var(--color-line);
+  --color-on-brand: var(--color-on-brand);
+  --color-header-bg: var(--color-header-bg);
+  --color-footer-bg: var(--color-footer-bg);
+  --color-footer-ink: var(--color-footer-ink);
+  --color-footer-line: var(--color-footer-line);
+  --color-footer-muted: var(--color-footer-muted);
+
+  --font-display: var(--font-big-shoulders-display);
+  --font-body: var(--font-karla);
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

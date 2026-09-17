@@ -1,0 +1,785 @@
+<title>Pavizham Reimagined</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F3E6;
+    --surface:#FFFFFF;
+    --ink:#1E2A18;
+    --ink-soft:#4C5A44;
+    --brand:#2E6B3E;
+    --brand-dark:#1F4A2A;
+    --brand-2:#C79A2E;
+    --accent:#B1552E;
+    --sage:#E7EFDD;
+    --sand:#F3E7C9;
+    --clay:#F4E0D2;
+    --line:rgba(30,42,24,0.14);
+    --shadow:0 24px 48px -28px rgba(30,42,24,0.4);
+    --radius-lg:28px;
+    --radius-md:18px;
+    --radius-sm:12px;
+    --on-brand:#FBF8EF;
+    --header-bg:rgba(247,243,230,0.86);
+    --footer-bg:#141C0E;
+    --footer-ink:#F4F1E4;
+    --footer-line:rgba(244,241,228,0.16);
+    --footer-muted:rgba(244,241,228,0.78);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --header-bg:rgba(18,26,15,0.84);
+      --bg:#121A0F;
+      --surface:#1B2416;
+      --ink:#F1EEDD;
+      --ink-soft:#C6D0BA;
+      --brand:#72B77C;
+      --brand-dark:#4C8C57;
+      --brand-2:#E3C25C;
+      --accent:#E1875A;
+      --sage:#20301F;
+      --sand:#2B2717;
+      --clay:#2D2017;
+      --line:rgba(241,238,221,0.16);
+      --shadow:0 24px 48px -28px rgba(0,0,0,0.65);
+      --on-brand:#0E140B;
+    }
+  }
+  :root[data-theme="dark"]{
+    --header-bg:rgba(18,26,15,0.84);
+    --bg:#121A0F;
+    --surface:#1B2416;
+    --ink:#F1EEDD;
+    --ink-soft:#C6D0BA;
+    --brand:#72B77C;
+    --brand-dark:#4C8C57;
+    --brand-2:#E3C25C;
+    --accent:#E1875A;
+    --sage:#20301F;
+    --sand:#2B2717;
+    --clay:#2D2017;
+    --line:rgba(241,238,221,0.16);
+    --shadow:0 24px 48px -28px rgba(0,0,0,0.65);
+    --on-brand:#0E140B;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Karla',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:800;
+    line-height:0.98;
+    letter-spacing:-0.01em;
+    text-wrap:balance;
+    margin:0;
+    color:var(--ink);
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;}
+  img,svg{max-width:100%;display:block;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+  }
+
+  .wrap{max-width:1180px;margin:0 auto;padding-inline:24px;}
+
+  /* ---- demo tag ---- */
+  .demo-tag{
+    position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:14px;z-index:80;
+    background:var(--ink);color:var(--bg);font-size:12px;letter-spacing:.04em;
+    padding:7px 10px 7px 14px;border-radius:999px;display:flex;align-items:center;gap:8px;
+    box-shadow:var(--shadow);
+  }
+  .demo-tag button{background:none;border:none;color:inherit;font-size:15px;line-height:1;cursor:pointer;padding:2px 4px;opacity:.75;}
+  .demo-tag button:hover{opacity:1;}
+
+  /* ---- buttons ---- */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 24px;border-radius:999px;font-weight:700;font-size:15px;
+    border:2px solid transparent;cursor:pointer;transition:transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+    white-space:nowrap;
+  }
+  .btn:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;}
+  .btn-primary{background:var(--brand);color:var(--on-brand);}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);}
+  .btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent;}
+  .btn-ghost:hover{background:var(--ink);color:var(--bg);}
+  .btn-text{padding:6px 0;border-radius:0;font-weight:700;color:var(--brand);}
+  .btn-text:hover{color:var(--brand-dark);text-decoration:underline;}
+
+  .eyebrow{
+    display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--brand-dark);margin-bottom:12px;
+  }
+  .eyebrow.on-brand{color:var(--on-brand);opacity:.85;}
+  .eyebrow.center{display:block;text-align:center;}
+
+  /* ---- reveal ---- */
+  .reveal{opacity:0.001;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in-view{opacity:1;transform:none;}
+
+  /* ---- header ---- */
+  .site-header{
+    position:sticky;top:env(safe-area-inset-top,0px);z-index:60;
+    background:var(--header-bg);backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;transition:box-shadow .25s ease,border-color .25s ease,background .25s ease;
+  }
+  .site-header.scrolled{box-shadow:0 8px 24px -18px rgba(0,0,0,.35);border-color:var(--line);}
+  .header-inner{
+    max-width:1180px;margin:0 auto;padding:14px 24px;
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
+  }
+  .logo{display:flex;flex-direction:column;align-items:center;justify-self:center;line-height:1;}
+  .logo-word{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:26px;letter-spacing:.03em;color:var(--brand);}
+  .logo-mal{font-size:11px;color:var(--ink-soft);letter-spacing:.08em;margin-top:2px;}
+  .nav-toggle{
+    justify-self:start;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);
+    background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;
+  }
+  .nav-toggle span{width:18px;height:2px;background:var(--ink);border-radius:2px;}
+  .main-nav{
+    justify-self:center;display:flex;gap:26px;font-weight:600;font-size:14.5px;
+  }
+  .main-nav a{padding:4px 2px;border-bottom:2px solid transparent;transition:border-color .18s ease,color .18s ease;}
+  .main-nav a:hover{border-color:var(--brand-2);}
+  .header-cta{justify-self:end;padding:10px 20px;font-size:13.5px;}
+
+  @media (max-width:860px){
+    .header-inner{grid-template-columns:auto 1fr auto;}
+    .main-nav{
+      position:fixed;inset:0 0 0 auto;top:0;height:100vh;width:min(78vw,320px);
+      background:var(--surface);flex-direction:column;justify-content:flex-start;
+      padding:96px 28px 28px;gap:22px;font-size:17px;
+      transform:translateX(105%);transition:transform .32s ease;box-shadow:-18px 0 40px -24px rgba(0,0,0,.4);
+    }
+    .main-nav.open{transform:translateX(0);}
+    .header-cta{display:none;}
+  }
+
+  /* ---- hero ---- */
+  .hero{position:relative;overflow:hidden;padding:64px 0 56px;}
+  .hero-bg{position:absolute;inset:0;z-index:0;opacity:.5;}
+  .hero-inner{
+    position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px;
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;
+  }
+  .eyebrow.hero-eyebrow{color:var(--brand-dark);}
+  .hero h1{font-size:clamp(2.4rem,5.4vw,4rem);}
+  .hero .lede{margin-top:20px;max-width:46ch;color:var(--ink-soft);font-size:17px;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:18px;margin-top:32px;align-items:center;}
+
+  .hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:320px;}
+  .pouch{
+    width:150px;height:190px;border-radius:14px 14px 8px 8px;
+    clip-path:polygon(14% 0%,86% 0%,100% 10%,100% 100%,0% 100%,0% 10%);
+    box-shadow:var(--shadow);position:relative;
+  }
+  .pouch::after{content:"";position:absolute;left:50%;top:14%;transform:translateX(-50%);width:58%;height:26%;border-radius:10px;background:rgba(255,255,255,.22);}
+  .pouch .seal{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;font-family:'Big Shoulders Display',sans-serif;font-weight:900;color:var(--brand);font-size:20px;box-shadow:0 6px 14px -8px rgba(0,0,0,.4);}
+  .pouch--green{background:linear-gradient(160deg,#3E8A4F,#245430);}
+  .pouch--red{background:linear-gradient(160deg,#C9532F,#8C321B);}
+  .pouch--purple{background:linear-gradient(160deg,#7C5AA6,#4E3670);}
+  .pouch--gold{background:linear-gradient(160deg,#D9AE3F,#A67A1F);}
+  .pouch-stack{position:relative;width:280px;height:300px;}
+  .pouch-stack .pouch:nth-child(1){position:absolute;left:0;top:40px;transform:rotate(-9deg);}
+  .pouch-stack .pouch:nth-child(2){position:absolute;left:88px;top:0;transform:rotate(4deg);z-index:2;}
+  .pouch-stack .pouch:nth-child(3){position:absolute;left:118px;top:96px;width:120px;height:150px;transform:rotate(14deg);z-index:1;opacity:.92;}
+  .floating-badge{
+    position:absolute;right:-6px;bottom:6px;background:var(--surface);color:var(--ink);
+    border-radius:50%;width:104px;height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;font-weight:800;font-family:'Big Shoulders Display',sans-serif;font-size:19px;box-shadow:var(--shadow);
+    border:2px dashed var(--brand-2);line-height:1.1;
+  }
+  .floating-badge span{font-family:'Karla',sans-serif;font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-top:2px;}
+
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;text-align:left;}
+    .hero-visual{margin-top:8px;}
+  }
+
+  /* ---- stats ---- */
+  .stats-strip{
+    max-width:1180px;margin:0 auto;padding:0 24px 8px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+  }
+  .stat{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);
+    padding:22px 18px;text-align:center;
+  }
+  .stat strong{
+    display:block;font-family:'Big Shoulders Display',sans-serif;font-size:2.4rem;font-weight:800;color:var(--brand);
+    font-variant-numeric:tabular-nums;
+  }
+  .stat span{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-soft);font-weight:600;}
+  @media (max-width:760px){.stats-strip{grid-template-columns:repeat(2,1fr);}}
+
+  /* ---- section head ---- */
+  .section-head{max-width:640px;margin:0 auto 40px;text-align:center;}
+  .section-head h2{font-size:clamp(1.9rem,4vw,2.8rem);}
+  .section-head p{margin-top:14px;color:var(--ink-soft);font-size:16px;}
+
+  section{padding:88px 0;}
+
+  /* ---- products ---- */
+  .product-grid{
+    max-width:1180px;margin:0 auto;padding:0 24px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  }
+  .product-card{
+    border-radius:var(--radius-lg);padding:30px 24px 26px;display:flex;flex-direction:column;gap:18px;
+    border:1px solid var(--line);transition:transform .22s ease, box-shadow .22s ease;
+  }
+  .product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+  .product-card.bg-sage{background:var(--sage);}
+  .product-card.bg-sand{background:var(--sand);}
+  .product-card.bg-clay{background:var(--clay);}
+  .product-card .pouch{width:96px;height:122px;align-self:flex-start;}
+  .product-card .pouch .seal{width:32px;height:32px;font-size:14px;}
+  .product-card h3{font-size:1.35rem;margin-top:2px;}
+  .product-card p{color:var(--ink-soft);font-size:14.5px;flex:1;}
+  .product-card .btn-text{align-self:flex-start;}
+  @media (max-width:920px){.product-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.product-grid{grid-template-columns:1fr;}}
+
+  /* ---- commitments ---- */
+  .commitments{padding:0;}
+  .commit-panel{
+    padding:76px 24px;display:flex;justify-content:center;
+  }
+  .commit-inner{max-width:820px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;}
+  .commit-icon{
+    width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.16);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .commit-panel h2{font-size:clamp(1.8rem,4.2vw,2.6rem);color:var(--on-brand);}
+  .commit-panel p{margin-top:14px;color:var(--on-brand);opacity:.86;max-width:56ch;font-size:16px;}
+  .commit-panel.p1{background:var(--brand);}
+  .commit-panel.p2{background:var(--brand-2);}
+  .commit-panel.p2 h2,.commit-panel.p2 p{color:#2A2109;}
+  .commit-panel.p2 p{opacity:.78;}
+  .commit-panel.p2 .commit-icon{background:rgba(0,0,0,.08);}
+  .commit-panel.p3{background:var(--accent);}
+  @media (max-width:640px){.commit-inner{grid-template-columns:1fr;}}
+
+  /* ---- story ---- */
+  .story{background:var(--surface);}
+  .story-inner{max-width:760px;margin:0 auto;padding:0 24px;text-align:center;}
+  .avatar-mono{
+    width:76px;height:76px;border-radius:50%;margin:0 auto 26px;background:var(--sage);
+    display:flex;align-items:center;justify-content:center;font-family:'Big Shoulders Display',sans-serif;
+    font-weight:900;font-size:28px;color:var(--brand-dark);border:2px solid var(--brand-2);
+  }
+  .story blockquote{margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:clamp(1.4rem,3.4vw,2.05rem);line-height:1.25;letter-spacing:-.005em;}
+  .story cite{display:block;margin-top:22px;font-family:'Karla',sans-serif;font-style:normal;font-weight:700;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);}
+
+  /* ---- wellness ---- */
+  .wellness-card{
+    max-width:920px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;
+  }
+  .wellness-icon{
+    width:104px;height:104px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .wellness-card h3{font-size:clamp(1.5rem,3.4vw,2rem);margin-top:6px;}
+  .wellness-card p{margin-top:12px;color:var(--ink-soft);max-width:60ch;}
+  .wellness-card .btn-text{display:inline-block;margin-top:14px;}
+  @media (max-width:640px){.wellness-card{grid-template-columns:1fr;text-align:center;}.wellness-card .wellness-icon{margin:0 auto;}}
+
+  /* ---- awards ---- */
+  .awards{background:var(--surface);}
+  .awards-row{
+    max-width:1180px;margin:36px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+  }
+  .award-badge{text-align:center;padding:26px 14px;border:1px solid var(--line);border-radius:var(--radius-md);}
+  .award-badge .ribbon{width:46px;height:46px;margin:0 auto 12px;}
+  .award-badge strong{display:block;font-size:14.5px;}
+  .award-badge span{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-soft);}
+  @media (max-width:760px){.awards-row{grid-template-columns:repeat(2,1fr);}}
+
+  /* ---- newsletter ---- */
+  .newsletter{background:var(--brand);color:var(--on-brand);text-align:center;}
+  .newsletter h2{color:var(--on-brand);font-size:clamp(1.7rem,3.8vw,2.4rem);max-width:680px;margin:0 auto;}
+  .newsletter-form{margin:30px auto 0;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;max-width:460px;}
+  .newsletter-form input{
+    flex:1;min-width:200px;padding:13px 18px;border-radius:999px;border:none;font-size:15px;font-family:inherit;
+  }
+  .newsletter-form input:focus-visible{outline:3px solid var(--brand-2);}
+  .fine-print{margin-top:16px;font-size:12.5px;opacity:.75;}
+
+  /* ---- footer ---- */
+  .site-footer{background:var(--footer-bg);color:var(--footer-ink);padding:64px 0 28px;}
+  .footer-grid{max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:32px;}
+  .footer-col h4{font-family:'Karla',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--brand-2);margin-bottom:16px;}
+  .footer-col a,.footer-col p{display:block;font-size:14.5px;color:var(--footer-muted);margin-bottom:10px;}
+  .footer-col a:hover{color:var(--footer-ink);}
+  .footer-brand .logo-word{color:var(--footer-ink);}
+  .footer-brand p{max-width:34ch;color:var(--footer-muted);margin-top:14px;}
+  .social-row{display:flex;gap:10px;margin-top:16px;}
+  .social-row a{width:36px;height:36px;border-radius:50%;border:1px solid var(--footer-line);display:flex;align-items:center;justify-content:center;}
+  .social-row a:hover{background:rgba(244,241,228,.12);}
+  .footer-bottom{max-width:1180px;margin:48px auto 0;padding:20px 24px 0;border-top:1px solid var(--footer-line);font-size:12.5px;color:var(--footer-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  @media (max-width:820px){.footer-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:520px){.footer-grid{grid-template-columns:1fr;}}
+
+  /* ---- chat widget ---- */
+  .chat-widget{position:fixed;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:70;}
+  .chat-launcher{
+    width:60px;height:60px;border-radius:50%;background:var(--brand);color:var(--on-brand);border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);transition:transform .2s ease;
+  }
+  .chat-launcher:hover{transform:scale(1.06);}
+  .chat-launcher:focus-visible{outline:3px solid var(--brand-2);outline-offset:3px;}
+  .chat-panel{
+    position:absolute;right:0;bottom:74px;width:340px;max-width:calc(100vw - 40px);
+    background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--line);box-shadow:var(--shadow);
+    display:flex;flex-direction:column;overflow:hidden;max-height:min(520px,70vh);
+  }
+  .chat-panel[hidden]{display:none;}
+  .chat-header{background:var(--brand);color:var(--on-brand);padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-start;}
+  .chat-header strong{display:block;font-size:15px;}
+  .chat-header span{display:block;font-size:11.5px;opacity:.8;margin-top:2px;}
+  .chat-header button{background:none;border:none;color:inherit;font-size:20px;line-height:1;cursor:pointer;opacity:.85;}
+  .chat-header button:hover{opacity:1;}
+  .chat-messages{padding:16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;flex:1;min-height:140px;}
+  .msg{max-width:84%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.45;}
+  .msg.bot{align-self:flex-start;background:var(--sage);border-bottom-left-radius:4px;}
+  .msg.user{align-self:flex-end;background:var(--brand);color:var(--on-brand);border-bottom-right-radius:4px;}
+  .msg.typing{opacity:.6;font-style:italic;}
+  .chat-quickreplies{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px;}
+  .chat-quickreplies button{
+    border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 13px;font-size:12.5px;
+    cursor:pointer;color:var(--ink);transition:border-color .18s ease, background .18s ease;
+  }
+  .chat-quickreplies button:hover{border-color:var(--brand);background:var(--sage);}
+  .chat-input-row{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line);}
+  .chat-input-row input{
+    flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:13.5px;font-family:inherit;background:var(--bg);color:var(--ink);
+  }
+  .chat-input-row input:focus-visible{outline:2px solid var(--brand);}
+  .chat-input-row button{
+    width:38px;height:38px;border-radius:50%;background:var(--brand);color:var(--on-brand);border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  @media (max-width:480px){
+    .chat-panel{width:calc(100vw - 40px);}
+  }
+</style>
+
+<div class="demo-tag" id="demoTag">Concept demo · sample content, not the live site
+  <button id="demoTagClose" aria-label="Dismiss">×</button>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="logo" href="#top">
+      <span class="logo-word">PAVIZHAM</span>
+      <span class="logo-mal">പവിഴം &middot; nature's goodness</span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#story">Our Story</a>
+      <a href="#products">Rice &amp; Grains</a>
+      <a href="#wellness">Wellness</a>
+      <a href="#commitments">Sustainability</a>
+      <a href="#contact">Where to Buy</a>
+    </nav>
+    <a class="btn btn-ghost header-cta" href="#contact">Find a Store</a>
+  </div>
+</header>
+
+<main id="top" style="scroll-behavior:smooth;">
+  <section class="hero">
+    <svg class="hero-bg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1180 620">
+      <defs>
+        <pattern id="grainPattern" width="70" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+          <line x1="0" y1="70" x2="18" y2="20" stroke="#2E6B3E" stroke-width="1.4" opacity="0.18"/>
+          <ellipse cx="18" cy="20" rx="3.6" ry="6" fill="#C79A2E" opacity="0.22" transform="rotate(20 18 20)"/>
+          <ellipse cx="10" cy="40" rx="3" ry="5" fill="#2E6B3E" opacity="0.14" transform="rotate(20 10 40)"/>
+        </pattern>
+      </defs>
+      <rect width="1180" height="620" fill="url(#grainPattern)"/>
+    </svg>
+    <div class="hero-inner">
+      <div class="hero-copy reveal">
+        <span class="eyebrow hero-eyebrow">Since the early 2000s</span>
+        <h1>Grown in Kerala.<br>Trusted in kitchens worldwide.</h1>
+        <p class="lede">For over two decades, Pavizham has carried the taste of home to Malayalee families across the globe — rice grown with care, processed the traditional way, and packed with nothing to hide.</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">Explore Our Rice</a>
+          <a href="#story" class="btn btn-text">Read Our Story →</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="pouch-stack">
+          <div class="pouch pouch--gold"><div class="seal">P</div></div>
+          <div class="pouch pouch--green"><div class="seal">P</div></div>
+          <div class="pouch pouch--red"><div class="seal">P</div></div>
+        </div>
+        <div class="floating-badge">20+<span>Years of Trust</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-strip reveal">
+    <div class="stat"><strong data-count="20">0</strong><span>Years Serving Diaspora Kitchens</span></div>
+    <div class="stat"><strong data-count="13">0</strong><span>Rice &amp; Grain Varieties</span></div>
+    <div class="stat"><strong data-count="45">0</strong><span>Countries We Ship To</span></div>
+    <div class="stat"><strong class="no-count">100%</strong><span>Traditionally Processed</span></div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Our Rice &amp; Grains</span>
+        <h2>Thirteen grains. One standard.</h2>
+        <p>Every Pavizham pack is parboiled, milled and packed the way Kerala kitchens have trusted for generations.</p>
+      </div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card bg-sage reveal">
+        <div class="pouch pouch--green"><div class="seal">P</div></div>
+        <h3>Matta Rice</h3>
+        <p>Kerala's everyday red parboiled rice — earthy, filling, and milled the traditional way.</p>
+        <a href="#" class="btn-text">Discover →</a>
+      </div>
+      <div class="product-card bg-sand reveal">
+        <div class="pouch pouch--red"><div class="seal">P</div></div>
+        <h3>Idli &amp; Dosa Rice</h3>
+        <p>Milled to the exact texture that makes idlis soft and dosas perfectly crisp.</p>
+        <a href="#" class="btn-text">Discover →</a>
+      </div>
+      <div class="product-card bg-clay reveal">
+        <div class="pouch pouch--purple"><div class="seal">P</div></div>
+        <h3>Basmati</h3>
+        <p>Long-grain and aromatic — the pack that shows up for celebrations and Sunday sadya.</p>
+        <a href="#" class="btn-text">Discover →</a>
+      </div>
+      <div class="product-card bg-sand reveal">
+        <div class="pouch pouch--gold"><div class="seal">P</div></div>
+        <h3>Rice Flour &amp; Podi</h3>
+        <p>Stone-ground flour for puttu, appam and idiyappam, milled fine and even.</p>
+        <a href="#" class="btn-text">Discover →</a>
+      </div>
+      <div class="product-card bg-sage reveal">
+        <div class="pouch pouch--green"><div class="seal">A</div></div>
+        <h3>Rice Flakes (Aval)</h3>
+        <p>Light, versatile flakes for a quick breakfast or an evening snack, done right.</p>
+        <a href="#" class="btn-text">Discover →</a>
+      </div>
+      <div class="product-card bg-clay reveal">
+        <div class="pouch pouch--red"><div class="seal">W</div></div>
+        <h3>Wellness Blend</h3>
+        <p>A nutrient-dense grain mix inspired by ancient wellness traditions, for everyday health.</p>
+        <a href="#" class="btn-text">Discover →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="commitments" id="commitments">
+    <div class="commit-panel p1">
+      <div class="commit-inner reveal">
+        <div class="commit-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M4 20c8-1 12-6 12-14 0 0-11 0-12 12 0 1 0 2 0 2z" fill="#FBF8EF"/><path d="M4 20c2-4 5-7 12-9" stroke="#2E6B3E" stroke-width="1.4"/></svg>
+        </div>
+        <div>
+          <h2>Purity, the traditional way</h2>
+          <p>Our rice is parboiled and milled using methods passed down for generations — no shortcuts, no artificial polishing, nothing added to make it look like something it isn't.</p>
+        </div>
+      </div>
+    </div>
+    <div class="commit-panel p2">
+      <div class="commit-inner reveal">
+        <div class="commit-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#2A2109" stroke-width="1.4"/><path d="M9 12l2 2 4-4" stroke="#2A2109" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h2>Wellness rooted in tradition</h2>
+          <p>Long before "superfood" was a label, Kerala households trusted rice as medicine. We grow and mill ours to keep that nutrition intact, grain after grain.</p>
+        </div>
+      </div>
+    </div>
+    <div class="commit-panel p3">
+      <div class="commit-inner reveal">
+        <div class="commit-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.6-9-9.2C1.6 7 3.6 4 7 4c2 0 3.6 1.2 5 3 1.4-1.8 3-3 5-3 3.4 0 5.4 3 4 6.8-2 4.6-9 9.2-9 9.2z" fill="#FBF8EF"/></svg>
+        </div>
+        <div>
+          <h2>Community before commerce</h2>
+          <p>Two decades of showing up for Malayalee families abroad, and giving back at home through our charity initiatives — long before it was good marketing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="story-inner">
+      <div class="avatar-mono reveal" aria-hidden="true">P</div>
+      <blockquote class="reveal">
+        "We didn't set out to build a rice company. We set out to make sure that wherever a Malayalee family lives, the taste of home is never far away."
+        <cite>— Managing Director, Pavizham Healthier Diet Pvt. Ltd.</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="wellness" id="wellness">
+    <div class="wellness-card reveal">
+      <div class="wellness-icon" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none"><path d="M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9z" stroke="#B1552E" stroke-width="1.5"/></svg>
+      </div>
+      <div>
+        <span class="eyebrow">From "All About Rice"</span>
+        <h3>Why Matta Rice deserves a place at your table</h3>
+        <p>Modern research is finally confirming what ancient Kerala physicians assumed centuries ago — that unpolished, parboiled rice holds onto more fibre and nutrients than its polished cousins. Here's what that means for your next meal.</p>
+        <a href="#" class="btn-text">Read the full story →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="awards reveal">
+    <span class="eyebrow center">Awards &amp; Recognition</span>
+    <div class="awards-row">
+      <div class="award-badge">
+        <svg class="ribbon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="6" fill="#C79A2E"/><path d="M8 14l-2 7 6-3 6 3-2-7" fill="#B1552E"/></svg>
+        <strong>Best FMCG Export Brand</strong>
+        <span>Kerala Trade Council</span>
+      </div>
+      <div class="award-badge">
+        <svg class="ribbon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="6" fill="#2E6B3E"/><path d="M8 14l-2 7 6-3 6 3-2-7" fill="#1F4A2A"/></svg>
+        <strong>Quality Excellence Award</strong>
+        <span>Food Safety Board</span>
+      </div>
+      <div class="award-badge">
+        <svg class="ribbon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="6" fill="#B1552E"/><path d="M8 14l-2 7 6-3 6 3-2-7" fill="#7C3A1E"/></svg>
+        <strong>Trusted Diaspora Brand</strong>
+        <span>Global Malayalee Survey</span>
+      </div>
+      <div class="award-badge">
+        <svg class="ribbon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="6" fill="#7C5AA6"/><path d="M8 14l-2 7 6-3 6 3-2-7" fill="#4E3670"/></svg>
+        <strong>20 Years of Service</strong>
+        <span>Anniversary Recognition</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter reveal" id="contact">
+    <div class="wrap">
+      <h2>Recipes, wellness tips &amp; new arrivals — straight to your inbox.</h2>
+      <form class="newsletter-form" onsubmit="return false;">
+        <label class="sr-only" for="newsletterEmail">Email address</label>
+        <input id="newsletterEmail" type="email" placeholder="you@email.com">
+        <button type="submit" class="btn btn-primary" style="background:var(--ink);">Subscribe</button>
+      </form>
+      <p class="fine-print">Demo form — not connected. Reach us at +91 0484 2649310 · info@pavizhamrice.com</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <span class="logo-word">PAVIZHAM</span>
+      <p>Rice and wellness foods for Malayalee kitchens, wherever in the world they are.</p>
+      <div class="social-row">
+        <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 9h3V5h-3c-2 0-3.5 1.5-3.5 3.5V11H8v4h2.5v6H14v-6h3l.5-4H14V9z" fill="#F7F3E6"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="#F7F3E6" stroke-width="1.4"/><circle cx="12" cy="12" r="3.4" stroke="#F7F3E6" stroke-width="1.4"/><circle cx="16.4" cy="7.6" r="1" fill="#F7F3E6"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="3" stroke="#F7F3E6" stroke-width="1.4"/><path d="M10 9.5l6 2.5-6 2.5z" fill="#F7F3E6"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#F7F3E6" stroke-width="1.4"/><circle cx="8.4" cy="8.6" r="1" fill="#F7F3E6"/><path d="M8.4 11v6M12 11v6M12 13.4c0-1.6 3.6-1.9 3.6 0V17" stroke="#F7F3E6" stroke-width="1.3"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#story">Our Story</a>
+      <a href="#">Careers</a>
+      <a href="#">Awards &amp; Recognition</a>
+      <a href="#">Charity</a>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="#products">Rice Varieties</a>
+      <a href="#">Flours &amp; Podi</a>
+      <a href="#wellness">Wellness Blends</a>
+      <a href="#contact">Where to Buy</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#contact">Contact Us</a>
+      <a href="#">Enquiry Form</a>
+      <a href="#">FAQs</a>
+      <a href="#">Shipping Info</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Pavizham Healthier Diet Pvt. Ltd. All rights reserved.</span>
+    <span>Concept redesign — content shown is illustrative.</span>
+  </div>
+</footer>
+
+<div class="chat-widget" id="chatWidget">
+  <button class="chat-launcher" id="chatLauncher" aria-expanded="false" aria-controls="chatPanel" aria-label="Open Pavizham Assistant chat">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 1 3.2 6.4L4 20l1.1-3.4A7.96 7.96 0 0 1 4 12z" fill="#FBF8EF"/></svg>
+  </button>
+  <div class="chat-panel" id="chatPanel" hidden>
+    <div class="chat-header">
+      <div>
+        <strong>Pavizham Assistant</strong>
+        <span>Usually replies in a few seconds</span>
+      </div>
+      <button id="chatClose" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">Namaskaram! Welcome to Pavizham — ask me about our rice, our story, or where to buy.</div>
+    </div>
+    <div class="chat-quickreplies" id="chatQuickReplies">
+      <button type="button" data-key="idli">Best rice for idli?</button>
+      <button type="button" data-key="chemical">Is it chemical-free?</button>
+      <button type="button" data-key="buy">Where can I buy it?</button>
+      <button type="button" data-key="story">Tell me your story</button>
+    </div>
+    <form class="chat-input-row" id="chatForm">
+      <label class="sr-only" for="chatInput">Type a message</label>
+      <input id="chatInput" type="text" placeholder="Type a question…" autocomplete="off">
+      <button type="submit" aria-label="Send message">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l16-7-6 7 6 7-16-7z" fill="#FBF8EF"/></svg>
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  try{
+    var tag=document.getElementById('demoTag');
+    document.getElementById('demoTagClose').addEventListener('click',function(){tag.hidden=true;});
+  }catch(e){}
+
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  Array.prototype.forEach.call(mainNav.querySelectorAll('a'), function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  var header=document.getElementById('siteHeader');
+  window.addEventListener('scroll', function(){
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  }, {passive:true});
+
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('in-view'); io.unobserve(entry.target); }
+      });
+    }, {threshold:0.15});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in-view'); });
+  }
+
+  function animateCount(el){
+    var target = parseInt(el.getAttribute('data-count'),10);
+    if(reduceMotion){ el.textContent = target; return; }
+    var start=null, duration=1100;
+    function step(ts){
+      if(!start) start=ts;
+      var progress = Math.min((ts-start)/duration,1);
+      el.textContent = Math.floor(progress*target);
+      if(progress<1){ requestAnimationFrame(step); } else { el.textContent = target; }
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  if('IntersectionObserver' in window){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ animateCount(entry.target); cio.unobserve(entry.target); }
+      });
+    }, {threshold:0.6});
+    counters.forEach(function(c){ cio.observe(c); });
+  } else {
+    counters.forEach(function(c){ c.textContent = c.getAttribute('data-count'); });
+  }
+
+  var launcher=document.getElementById('chatLauncher');
+  var panel=document.getElementById('chatPanel');
+  var messages=document.getElementById('chatMessages');
+  var form=document.getElementById('chatForm');
+  var input=document.getElementById('chatInput');
+  var quick=document.getElementById('chatQuickReplies');
+
+  function openChat(){ panel.hidden=false; launcher.setAttribute('aria-expanded','true'); input.focus(); }
+  function closeChat(){ panel.hidden=true; launcher.setAttribute('aria-expanded','false'); }
+  launcher.addEventListener('click', function(){ panel.hidden ? openChat() : closeChat(); });
+  document.getElementById('chatClose').addEventListener('click', closeChat);
+
+  function addMessage(text, who){
+    var div=document.createElement('div');
+    div.className='msg '+who;
+    div.textContent=text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+  function botReply(text){
+    var typing=document.createElement('div');
+    typing.className='msg bot typing';
+    typing.textContent='…';
+    messages.appendChild(typing);
+    messages.scrollTop = messages.scrollHeight;
+    setTimeout(function(){
+      typing.remove();
+      addMessage(text,'bot');
+    }, reduceMotion ? 0 : 600);
+  }
+
+  var answers = {
+    idli: "Our Idli & Dosa Rice is milled specifically for soft idlis and crisp dosas — it's one of our most-loved packs.",
+    chemical: "All our rice is parboiled and processed the traditional way, with no artificial polishing agents. Purity is the whole point of Pavizham.",
+    buy: "We currently reach families across the US, UK, Gulf and Australia through partner stores, with more added each quarter. Share your city and our team will follow up.",
+    story: "Pavizham began as one family's promise to Malayalee households abroad: that the taste of home should never be out of reach. Two decades on, that's still the whole story."
+  };
+  function fallback(){
+    return "Thanks for asking — for anything this specific, our team can help directly. Share your question under Contact Us and we'll reply within one business day.";
+  }
+
+  Array.prototype.forEach.call(quick.querySelectorAll('button'), function(btn){
+    btn.addEventListener('click', function(){
+      addMessage(btn.textContent, 'user');
+      botReply(answers[btn.getAttribute('data-key')] || fallback());
+    });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = input.value.trim();
+    if(!val) return;
+    addMessage(val,'user');
+    input.value='';
+    var lower = val.toLowerCase();
+    var matched = null;
+    if(lower.indexOf('idli')>-1 || lower.indexOf('dosa')>-1) matched=answers.idli;
+    else if(lower.indexOf('chemical')>-1 || lower.indexOf('organic')>-1 || lower.indexOf('pure')>-1 || lower.indexOf('polish')>-1) matched=answers.chemical;
+    else if(lower.indexOf('buy')>-1 || lower.indexOf('store')>-1 || lower.indexOf('where')>-1 || lower.indexOf('order')>-1) matched=answers.buy;
+    else if(lower.indexOf('story')>-1 || lower.indexOf('history')>-1 || lower.indexOf('about')>-1 || lower.indexOf('found')>-1) matched=answers.story;
+    botReply(matched || fallback());
+  });
+})();
+</script>
