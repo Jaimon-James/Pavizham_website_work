@@ -44,7 +44,7 @@ export default function SiteHeader() {
           aria-expanded={navOpen}
           aria-controls="main-nav"
           onClick={() => setNavOpen((open) => !open)}
-          className="flex h-10 w-10 flex-shrink-0 flex-col items-center justify-center gap-1 rounded-[10px] border border-line bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:hidden"
+          className="flex h-10 w-10 flex-shrink-0 flex-col items-center justify-center gap-1 rounded-[10px] border border-line bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:hidden"
         >
           <span className="h-0.5 w-[18px] rounded bg-ink" />
           <span className="h-0.5 w-[18px] rounded bg-ink" />
@@ -65,7 +65,7 @@ export default function SiteHeader() {
 
         <nav
           aria-label="Primary"
-          className="hidden flex-1 justify-center gap-6 whitespace-nowrap text-[14.5px] font-semibold sm:flex"
+          className="hidden flex-1 justify-center gap-6 whitespace-nowrap text-[14.5px] font-semibold lg:flex"
         >
           {siteConfig.navLinks.map((link) => (
             <a
@@ -80,7 +80,7 @@ export default function SiteHeader() {
 
         <a
           href={siteConfig.headerCta.href}
-          className="ml-auto hidden flex-shrink-0 whitespace-nowrap rounded-full border-2 border-ink px-5 py-2.5 text-[13.5px] font-bold text-ink transition-colors hover:bg-ink hover:text-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:block"
+          className="ml-auto hidden flex-shrink-0 whitespace-nowrap rounded-full border-2 border-ink px-5 py-2.5 text-[13.5px] font-bold text-ink transition-colors hover:bg-ink hover:text-bg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:block"
         >
           {siteConfig.headerCta.label}
         </a>
@@ -91,14 +91,14 @@ export default function SiteHeader() {
           type="button"
           aria-label="Close menu"
           onClick={() => setNavOpen(false)}
-          className="fixed inset-0 z-40 bg-ink/40 sm:hidden"
+          className="fixed inset-0 z-40 bg-ink/40 lg:hidden"
         />
       )}
 
       <nav
         id="main-nav"
         aria-label="Mobile"
-        className={`fixed top-0 right-0 z-50 flex h-dvh w-[min(78vw,320px)] flex-col gap-5 bg-surface px-7 pb-7 pt-24 text-[17px] font-semibold transition-transform duration-300 ease-out sm:hidden ${
+        className={`fixed top-0 right-0 z-50 flex h-dvh w-[min(78vw,320px)] flex-col gap-5 bg-surface px-7 pb-7 pt-24 text-[17px] font-semibold transition-transform duration-300 ease-out lg:hidden ${
           navOpen
             ? "translate-x-0 shadow-[-18px_0_40px_-24px_rgba(0,0,0,0.4)]"
             : "translate-x-full"

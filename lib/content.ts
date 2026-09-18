@@ -65,9 +65,11 @@ export type Product = {
   description: string;
   pouchColor: PouchColor;
   seal: string;
-  bg: CardTint;
 };
 
+// Card background tint (sage/sand/clay) is intentionally not stored here —
+// ProductGrid cycles it by index so the pattern stays consistent regardless
+// of how many products are added or reordered.
 export const productsContent: Product[] = [
   {
     id: "matta-rice",
@@ -76,7 +78,6 @@ export const productsContent: Product[] = [
     description: "Kerala's everyday red parboiled rice — earthy, filling, and milled the traditional way.",
     pouchColor: "green",
     seal: "P",
-    bg: "sage",
   },
   {
     id: "idli-dosa-rice",
@@ -85,7 +86,6 @@ export const productsContent: Product[] = [
     description: "Milled to the exact texture that makes idlis soft and dosas perfectly crisp.",
     pouchColor: "red",
     seal: "P",
-    bg: "sand",
   },
   {
     id: "basmati",
@@ -94,7 +94,6 @@ export const productsContent: Product[] = [
     description: "Long-grain and aromatic — the pack that shows up for celebrations and Sunday sadya.",
     pouchColor: "purple",
     seal: "P",
-    bg: "clay",
   },
   {
     id: "rice-flour-podi",
@@ -103,7 +102,6 @@ export const productsContent: Product[] = [
     description: "Stone-ground flour for puttu, appam and idiyappam, milled fine and even.",
     pouchColor: "gold",
     seal: "P",
-    bg: "sand",
   },
   {
     id: "rice-flakes",
@@ -112,7 +110,6 @@ export const productsContent: Product[] = [
     description: "Light, versatile flakes for a quick breakfast or an evening snack, done right.",
     pouchColor: "green",
     seal: "A",
-    bg: "sage",
   },
   {
     id: "wellness-blend",
@@ -121,7 +118,6 @@ export const productsContent: Product[] = [
     description: "A nutrient-dense grain mix inspired by ancient wellness traditions, for everyday health.",
     pouchColor: "red",
     seal: "W",
-    bg: "clay",
   },
 ];
 
