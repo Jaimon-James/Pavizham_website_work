@@ -1,6 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { productsContent } from "@/lib/content";
+
+export function generateStaticParams() {
+  return productsContent.map((product) => ({ slug: product.slug }));
+}
+
+export async function generateMetadata(props: PageProps<"/products/[slug]">): Promise<Metadata> {
+  const { slug } = await props.params;
+  const product = productsContent.find((item) => item.slug === slug);
+  if (!product) return {};
+
+  return {
+    title: product.name,
+    description: product.description,
+    openGraph: { title: product.name, description: product.description },
+  };
+}
 
 export default async function ProductPage(props: PageProps<"/products/[slug]">) {
   const { slug } = await props.params;
