@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Big_Shoulders, Karla } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import ChatWidget from "@/components/ChatWidget";
 import "./globals.css";
 
 const bigShouldersDisplay = Big_Shoulders({
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         {children}
         <SiteFooter />
+        <ChatWidget />
       </body>
     </html>
   );

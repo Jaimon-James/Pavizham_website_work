@@ -80,6 +80,14 @@ body {
   font-family: var(--font-body), sans-serif;
 }
 
+/* Guarantees the native `hidden` attribute wins even on elements that also
+   carry a `display:flex`/`grid` utility class (e.g. the chat panel), since
+   an author-stylesheet display utility would otherwise beat the UA default
+   hidden behavior. */
+[hidden] {
+  display: none !important;
+}
+
 h1,
 h2,
 h3,
