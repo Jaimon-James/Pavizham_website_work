@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Pouch from "./Pouch";
 import Reveal from "./Reveal";
+import SectionHead from "./ui/SectionHead";
 import { productsContent, productsSectionHead, type CardTint } from "@/lib/content";
 
 const tints: CardTint[] = ["sage", "sand", "clay"];
@@ -14,10 +15,13 @@ export default function ProductGrid() {
   return (
     <section id="products" className="py-16 sm:py-[88px]">
       <div className="mx-auto max-w-[1180px] px-6">
-        <Reveal className="mx-auto mb-10 max-w-[640px] text-center">
-          <span className="eyebrow">{productsSectionHead.eyebrow}</span>
-          <h2 className="text-[clamp(1.9rem,4vw,2.8rem)]">{productsSectionHead.title}</h2>
-          <p className="mt-3.5 text-base text-ink-soft">{productsSectionHead.body}</p>
+        <Reveal>
+          <SectionHead
+            eyebrow={productsSectionHead.eyebrow}
+            title={productsSectionHead.title}
+            body={productsSectionHead.body}
+            className="mb-10"
+          />
         </Reveal>
       </div>
 

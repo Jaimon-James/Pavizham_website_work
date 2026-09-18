@@ -1,6 +1,11 @@
 import Hero from "@/components/Hero";
 import StatsStrip from "@/components/StatsStrip";
 import ProductGrid from "@/components/ProductGrid";
+import Commitments from "@/components/Commitments";
+import StoryQuote from "@/components/StoryQuote";
+import WellnessTeaser from "@/components/WellnessTeaser";
+import AwardsStrip from "@/components/AwardsStrip";
+import Newsletter from "@/components/Newsletter";
 
 export default function Home() {
   return (
@@ -8,6 +13,11 @@ export default function Home() {
       <Hero />
       <StatsStrip />
       <ProductGrid />
+      <Commitments />
+      <StoryQuote />
+      <WellnessTeaser />
+      <AwardsStrip />
+      <Newsletter />
     </main>
   );
 }
