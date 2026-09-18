@@ -101,3 +101,64 @@ h4 {
     scroll-behavior: auto !important;
   }
 }
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Shared button/label styles reused across every marketing section. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 15px;
+    border: 2px solid transparent;
+    white-space: nowrap;
+    transition:
+      transform 0.18s ease,
+      background-color 0.18s ease,
+      color 0.18s ease,
+      border-color 0.18s ease;
+  }
+  .btn:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  .btn-primary {
+    background: var(--color-brand);
+    color: var(--color-on-brand);
+  }
+  .btn-primary:hover {
+    background: var(--color-brand-dark);
+    transform: translateY(-2px);
+  }
+  .btn-text {
+    padding: 6px 0;
+    border-radius: 0;
+    font-weight: 700;
+    color: var(--color-brand);
+  }
+  .btn-text:hover {
+    color: var(--color-brand-dark);
+    text-decoration: underline;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-brand-dark);
+  }
+}
