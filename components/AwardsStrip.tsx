@@ -7,7 +7,12 @@ export default function AwardsStrip() {
       <Reveal>
         <span className="eyebrow mx-auto block text-center">Awards &amp; Recognition</span>
       </Reveal>
-      <div className="mx-auto mt-9 flex max-w-[1180px] gap-5 overflow-x-auto px-6 pb-2 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Awards and recognition, scroll horizontally for more"
+        className="mx-auto mt-9 flex max-w-[1180px] gap-5 overflow-x-auto px-6 pb-2 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand sm:grid sm:grid-cols-2 sm:overflow-visible sm:focus-visible:outline-none lg:grid-cols-4"
+      >
         {awardsContent.map((award) => (
           <div
             key={award.id}

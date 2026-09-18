@@ -63,7 +63,11 @@ export default function ChatWidget() {
   }
 
   return (
-    <div className="fixed right-5 bottom-[calc(env(safe-area-inset-bottom,0px)+20px)] z-[70]">
+    <div
+      role="region"
+      aria-label="Pavizham Assistant chat"
+      className="fixed right-5 bottom-[calc(env(safe-area-inset-bottom,0px)+20px)] z-[70]"
+    >
       <button
         ref={launcherRef}
         type="button"
@@ -95,7 +99,7 @@ export default function ChatWidget() {
               setOpen(false);
               launcherRef.current?.focus();
             }}
-            className="text-xl leading-none opacity-85 hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-brand"
+            className="flex h-11 w-11 flex-shrink-0 items-center justify-center text-xl leading-none opacity-85 hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-brand"
           >
             ×
           </button>
@@ -122,7 +126,7 @@ export default function ChatWidget() {
               key={reply.key}
               type="button"
               onClick={() => handleQuickReply(reply.key, reply.label)}
-              className="rounded-full border border-line bg-surface px-[13px] py-2 text-[12.5px] text-ink transition-colors hover:border-brand hover:bg-sage focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="inline-flex min-h-11 items-center rounded-full border border-line bg-surface px-[13px] text-[12.5px] text-ink transition-colors hover:border-brand hover:bg-sage focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               {reply.label}
             </button>
@@ -146,7 +150,7 @@ export default function ChatWidget() {
           <button
             type="submit"
             aria-label="Send message"
-            className="flex h-[38px] w-[38px] flex-shrink-0 items-center justify-center rounded-full bg-brand text-on-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-brand text-on-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M4 12l16-7-6 7 6 7-16-7z" fill="currentColor" />

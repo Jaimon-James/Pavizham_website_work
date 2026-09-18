@@ -49,7 +49,7 @@ export default function SiteFooter() {
                 key={item.label}
                 href={item.href}
                 aria-label={item.label}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-footer-line text-footer-ink transition-colors hover:bg-footer-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-footer-line text-footer-ink transition-colors hover:bg-footer-ink/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
               >
                 {socialIcons[item.label]}
               </a>
@@ -59,9 +59,9 @@ export default function SiteFooter() {
 
         {footerContent.columns.map((column) => (
           <div key={column.title}>
-            <h4 className="mb-4 text-[13px] font-bold uppercase tracking-[0.08em] text-gold">
+            <h2 className="mb-4 text-[13px] font-bold uppercase tracking-[0.08em] text-gold">
               {column.title}
-            </h4>
+            </h2>
             <ul className="flex flex-col gap-2.5">
               {column.links.map((link) => (
                 <li key={link.label}>
