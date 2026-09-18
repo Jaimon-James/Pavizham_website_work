@@ -1,6 +1,9 @@
-// Scripted demo Q&A for the chat widget. Phase 8 replaces the functions
-// here with a real Claude-backed API route — the ChatWidget UI itself
-// doesn't need to change, only what it calls.
+// Rule-based Q&A for the chat widget. Intentionally simple and scoped to
+// Pavizham products and basic FAQs — no AI backend, no API key, fully
+// predictable answers. Grow `productFaqs` / `generalFaqs` below to cover
+// more questions; the quick-reply chips stay wired to `answers`.
+
+import { newsletterContent, productsContent } from "./content";
 
 export type ChatAnswerKey = "idli" | "chemical" | "buy" | "story";
 
@@ -27,17 +30,71 @@ export function fallbackAnswer(): string {
   return "Thanks for asking — for anything this specific, our team can help directly. Share your question under Contact Us and we'll reply within one business day.";
 }
 
-const keywordMap: [ChatAnswerKey, string[]][] = [
-  ["idli", ["idli", "dosa"]],
-  ["chemical", ["chemical", "organic", "pure", "polish"]],
-  ["buy", ["buy", "store", "where", "order"]],
-  ["story", ["story", "history", "about", "found"]],
+type FaqEntry = { keywords: string[]; answer: string };
+
+// One entry per product so "tell me about basmati" or "what's rice flour
+// good for" gets a real answer, pulled straight from lib/content.ts so
+// there's only one place product copy ever needs to change.
+const productKeywords: Record<string, string[]> = {
+  "matta-rice": ["matta"],
+  "idli-dosa-rice": ["idli", "dosa"],
+  basmati: ["basmati"],
+  "rice-flour-podi": ["flour", "podi", "puttu", "appam", "idiyappam"],
+  "rice-flakes": ["flakes", "aval", "poha"],
+  "wellness-blend": ["wellness blend", "grain mix"],
+};
+
+const productFaqs: FaqEntry[] = productsContent
+  .filter((product) => product.slug !== "idli-dosa-rice") // already covered by the "idli" quick-reply answer above
+  .map((product) => ({
+    keywords: productKeywords[product.slug] ?? [product.name.toLowerCase()],
+    answer: `${product.name} — ${product.description}`,
+  }));
+
+const generalFaqs: FaqEntry[] = [
+  { keywords: ["idli", "dosa"], answer: answers.idli },
+  { keywords: ["chemical", "organic", "pure", "polish"], answer: answers.chemical },
+  { keywords: ["buy", "store", "where"], answer: answers.buy },
+  { keywords: ["story", "history", "found"], answer: answers.story },
+  {
+    keywords: ["ship", "shipping", "deliver", "delivery"],
+    answer:
+      "We ship to the US, UK, Gulf and Australia through partner stores, with more regions added each quarter — share your city and our team will point you to the nearest option.",
+  },
+  {
+    keywords: ["price", "cost", "how much", "rate"],
+    answer:
+      "Pricing varies by pack size and region. Share your location under Contact Us and we'll point you to current pricing at your nearest store.",
+  },
+  {
+    keywords: ["bulk", "wholesale", "distributor"],
+    answer:
+      "For bulk or wholesale orders, please reach out through Contact Us with a few details — our team handles those directly.",
+  },
+  {
+    keywords: ["nutrit", "healthy", "fiber", "fibre", "protein"],
+    answer:
+      "Our rice is parboiled and minimally processed, which helps it retain more fibre and nutrients than polished alternatives — see the Wellness section for more.",
+  },
+  {
+    keywords: ["contact", "phone", "email", "reach", "call"],
+    answer: `You can reach us at ${newsletterContent.phone} or ${newsletterContent.email}.`,
+  },
+  {
+    keywords: ["return", "refund", "exchange"],
+    answer:
+      "For returns or exchanges, please contact the store you purchased from directly, or reach us through Contact Us and we'll help coordinate.",
+  },
 ];
+
+// Product-specific matches are checked first so a named product (e.g.
+// "basmati") wins over a loosely-related general keyword.
+const allFaqs: FaqEntry[] = [...productFaqs, ...generalFaqs];
 
 export function matchMessage(input: string): string {
   const lower = input.toLowerCase();
-  for (const [key, keywords] of keywordMap) {
-    if (keywords.some((keyword) => lower.includes(keyword))) return answers[key];
+  for (const faq of allFaqs) {
+    if (faq.keywords.some((keyword) => lower.includes(keyword))) return faq.answer;
   }
   return fallbackAnswer();
 }
