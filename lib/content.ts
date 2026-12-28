@@ -266,7 +266,8 @@ export const productsContent: Product[] = [
     category: "aval",
     description: avalCopy("Matta nylon rice flakes"),
     ingredient: "Raw rice",
-    sizes: ["500 g"],
+    // The official site says 500 g; the nylon pack itself prints 400 g.
+    sizes: ["400 g"],
     art: photo("nylon-matta-aval", 0.05),
   },
   {
@@ -276,7 +277,8 @@ export const productsContent: Product[] = [
     category: "aval",
     description: avalCopy("White rice flakes"),
     ingredient: "Raw rice",
-    sizes: ["500 g"],
+    // The official site says 500 g; the nylon pack itself prints 400 g.
+    sizes: ["400 g"],
     art: photo("white-aval", 0.05),
   },
 
