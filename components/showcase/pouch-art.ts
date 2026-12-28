@@ -187,11 +187,17 @@ export function drawPouchArt(opts: DrawnPouchOptions): HTMLCanvasElement {
   ctx.roundRect(win.x, win.y, win.w, win.h, win.h / 2);
   ctx.stroke();
 
-  // Product name.
+  // Product name: shrinks until it fits on two lines below the window.
   ctx.fillStyle = pal.ink;
-  ctx.font = `86px ${opts.displayFont}`;
-  const lines = wrapLines(ctx, opts.name.toUpperCase(), W - 150);
-  const lineH = 92;
+  let size = 86;
+  let lines: string[];
+  for (;;) {
+    ctx.font = `${size}px ${opts.displayFont}`;
+    lines = wrapLines(ctx, opts.name.toUpperCase(), W - 150);
+    if (lines.length <= 2 || size <= 56) break;
+    size -= 6;
+  }
+  const lineH = Math.round(size * 1.07);
   const nameTop = 770 - ((lines.length - 1) * lineH) / 2;
   lines.forEach((line, i) => ctx.fillText(line, W / 2, nameTop + i * lineH));
 

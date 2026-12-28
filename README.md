@@ -8,9 +8,10 @@ The current design is an approved redesign: a cream, plum and orange palette, wi
 
 | Route | What it shows |
 | --- | --- |
-| `/` | The product wheel only: pouches on a turning arc. Scroll, drag, use the arrow keys or the round buttons to turn it. Click the front pouch to open its page. |
-| `/products` | Every product as a card. Hovering a card turns its pouch. |
-| `/products/[slug]` | One product: a pouch that turns as you scroll, its details, then the other products. |
+| `/` | The product wheel only, one category at a time: buttons along the top switch category, and the choice is kept in the address (`/#white-rice`). Scroll, drag, use the arrow keys or the round buttons to turn the wheel. Click the front pack to open its page. |
+| `/products` | The product categories as cards. Hovering a card turns its pack. |
+| `/products/[category]` | One category, e.g. `/products/matta-rice`: its products as cards, plus packs the catalogue lists without a page ("Also in this range"). |
+| `/products/[category]/[product]` | One product, e.g. `/products/matta-rice/sorted-unda`: a pack that turns as you scroll, ingredient and pack sizes, then the rest of its category. |
 | `/our-story` | Intro, founder quote, stats, Our Promise (`#promise`), Awards (`#awards`). |
 | `/wellness` | The Matta Rice wellness feature. |
 | `/contact` | Where to buy, phone and email (`#contact-details`), and the newsletter (`#newsletter`). |
@@ -31,11 +32,20 @@ All page copy lives in `lib/content.ts`: menu, products, story, stats, promise, 
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to load **Marcellus** (headings), **Noto Serif Malayalam** (Malayalam text) and **Karla** (body).
 
-## Product pouches
+## Product catalogue
 
-Each product in `lib/content.ts` has an `art` field that sets how its pouch is drawn:
+The categories, products, descriptions, ingredients and pack sizes follow the official catalogue at [pavizhamrice.com/category-new.html](https://www.pavizhamrice.com/category-new.html). They live in `lib/content.ts`:
 
-- **Photo**: `{ kind: "photo", src, bodyTop }`. A cut-out photo of the real pack with a transparent background, saved in `public/products/`. `bodyTop` is the share of the image height, from the top, taken up by the handle or seal; that part stays flat while the rest of the pack bulges. Matta Rice uses `public/products/matta-rice.webp`.
+- `productCategories`: the 8 categories, in the official order. `alsoAvailable` lists packs the catalogue names without a page of their own.
+- `productsContent`: each product, with `category` set to its category's `slug`.
+
+Lookups shared by the pages, the wheel, the sitemap and the chat widget are in `lib/catalog.ts`. To add a product, add an entry to `productsContent`; its page, its card, its place in the home wheel and its chat answer all follow from that.
+
+## Product packs
+
+Each product has an `art` field that sets how its 3D pack is drawn:
+
+- **Photo**: `{ kind: "photo", src, bodyTop, shape? }`. A cut-out photo of the real pack with a transparent background, saved in `public/products/`. `bodyTop` is the share of the image height, from the top, taken up by the handle or seal; that part stays flat while the rest of the pack bulges. Use `shape: "box"` for cartons, which stay nearly flat. Most photos are the official ones from pavizhamrice.com. Sorted Unda uses the sharper photo supplied separately.
 - **Drawn**: `{ kind: "drawn", color, seal, grain }`. A placeholder pouch the browser paints itself. Use it until a product has a real photo.
 
 To give a product a real photo:

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { productsContent } from "@/lib/content";
+import { categoryHref, productHref } from "@/lib/catalog";
+import { productCategories, productsContent } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,10 +11,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
   }));
 
-  const productRoutes: MetadataRoute.Sitemap = productsContent.map((product) => ({
-    url: `${siteUrl}/products/${product.slug}`,
+  const catalogRoutes: MetadataRoute.Sitemap = [
+    ...productCategories.map(categoryHref),
+    ...productsContent.map(productHref),
+  ].map((path) => ({
+    url: `${siteUrl}${path}`,
     lastModified: now,
   }));
 
-  return [...pages, ...productRoutes];
+  return [...pages, ...catalogRoutes];
 }

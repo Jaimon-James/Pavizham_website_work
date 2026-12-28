@@ -17,7 +17,7 @@ export const siteConfig = {
   // Big links in the full-screen menu, in order.
   menuLinks: [
     { label: "Home", href: "/" },
-    { label: "Our Rice", href: "/products" },
+    { label: "Our Products", href: "/products" },
     { label: "Our Story", href: "/our-story" },
     { label: "Wellness", href: "/wellness" },
   ] satisfies NavLink[],
@@ -38,114 +38,433 @@ export const homeContent = {
   // Lettering that turns round the dome behind the products.
   ringText: "GROWN IN KERALA ✦ PACKED WITH CARE ✦ TRUSTED IN KITCHENS WORLDWIDE ✦ ",
   hint: "Scroll or drag to discover",
+  // Label for the row of category buttons above the wheel.
+  categoriesLabel: "Product categories",
 };
 
-// ---- Products --------------------------------------------------------------
+// ---- Products ----------------------------------------------------------------
+// Categories, products and their wording follow the official catalogue at
+// pavizhamrice.com/category-new.html (December 2026), with spelling fixed and
+// supplier-style sentences ("available at competitive rates") left out.
+// Pack photos are the official ones with the background cut out.
 
 export type PouchColor = "green" | "red" | "purple" | "gold";
 export type GrainStyle = "red" | "white" | "long" | "flour" | "flakes" | "mixed";
 
-// How a product's pack is shown by the 3D pouch renderer:
+// How a product's pack is shown by the 3D pack renderer:
 //   "photo": a cut-out pack photo (transparent background) in /public.
 //            `bodyTop` = fraction of the image height above the bag body
-//            (e.g. a carry handle), which is kept flat instead of puffed.
+//            (e.g. a carry handle or top seal), which is kept flat.
+//            `shape: "box"` keeps a carton nearly flat instead of puffed.
 //   "drawn": an illustrated placeholder pouch, drawn in the browser, used
 //            until a real photo exists. Switching to a photo only means
 //            changing `art`; every page picks it up automatically.
 export type PouchArt =
-  | { kind: "photo"; src: string; bodyTop: number }
+  | { kind: "photo"; src: string; bodyTop: number; shape?: "pouch" | "box" }
   | { kind: "drawn"; color: PouchColor; seal: string; grain: GrainStyle };
 
-export type ProductFact = { label: string; value: string };
+export type ProductCategory = {
+  slug: string;
+  name: string;
+  /** Shorter label for the category buttons above the home wheel. */
+  shortName: string;
+  /** Packs the official catalogue lists in this range without a page of their own. */
+  alsoAvailable: string[];
+};
 
 export type Product = {
   id: string;
   slug: string;
   name: string;
   nameMl?: string;
-  /** Short line under the name in the home wheel; falls back to `description`. */
-  tagline?: string;
-  description: string;
-  /** Left-hand label beside the pack on the product page. */
+  /** Slug of the product's category in `productCategories`. */
   category: string;
-  /** Right-hand label beside the pack on the product page (two lines). */
-  sideNote: [string, string];
-  facts?: ProductFact[];
+  description?: string;
+  ingredient?: string;
+  /** Pack sizes, smallest first. */
+  sizes?: string[];
   art: PouchArt;
 };
 
-export const productsContent: Product[] = [
+export type ProductFact = { label: string; value: string };
+
+// In the official catalogue's order.
+export const productCategories: ProductCategory[] = [
   {
-    id: "matta-rice",
     slug: "matta-rice",
     name: "Matta Rice",
-    nameMl: "ഉണ്ട അരി",
-    tagline: "Nutri Sorted · 10 kg",
-    description: "Kerala's everyday red parboiled rice — earthy, filling, and milled the traditional way.",
-    category: "Nutri Sorted",
-    sideNote: ["Net weight", "10 kg"],
-    // Printed on the 10 kg pack.
-    facts: [
-      { label: "Net weight", value: "10 kg" },
-      { label: "Serves", value: "120 healthy meals" },
-      { label: "Process", value: "Nutri-fresh" },
-      { label: "Quality", value: "ISO 9001:2000 certified company" },
+    shortName: "Matta Rice",
+    alsoAvailable: ["Catering Sorted Vadi", "Sorted Unda (Thondi)", "Sorted Single Matta", "Full Bran Rice"],
+  },
+  {
+    slug: "white-rice",
+    name: "White Rice",
+    shortName: "White Rice",
+    alsoAvailable: [
+      "Idli Rice",
+      "Jeerakasala Rice",
+      "Sona Masoori Rice",
+      "Kaima Rice",
+      "Swarna Rice",
+      "Mini Jaya",
+      "Raw Rice (Bag)",
+      "Raw Rice Broken",
+      "Basmathi Rice",
+      "Bamboo Rice",
     ],
-    art: { kind: "photo", src: "/products/matta-rice.webp", bodyTop: 0.13 },
+  },
+  { slug: "aval", name: "Aval (Poha)", shortName: "Aval", alsoAvailable: ["Nylon White Aval"] },
+  { slug: "wheat", name: "Wheat Products", shortName: "Wheat", alsoAvailable: [] },
+  { slug: "rice-products", name: "Rice Products", shortName: "Rice Products", alsoAvailable: [] },
+  { slug: "other-products", name: "Other Products", shortName: "Others", alsoAvailable: ["Wheat Palada Mix"] },
+  { slug: "pulses", name: "Pulses", shortName: "Pulses", alsoAvailable: [] },
+  { slug: "spices", name: "Spice Powders", shortName: "Spices", alsoAvailable: [] },
+];
+
+const riceSacks = ["2 kg", "5 kg", "10 kg", "20 kg", "50 kg", "75 kg"];
+const whiteRiceSacks = ["2 kg", "5 kg", "10 kg", "20 kg", "50 kg"];
+const photo = (slug: string, bodyTop: number, shape?: "box"): PouchArt => ({
+  kind: "photo",
+  src: `/products/${slug}.webp`,
+  bodyTop,
+  ...(shape ? { shape } : {}),
+});
+
+const sortedWhite = (variety: string) =>
+  `Pavizham Sorted ${variety} is a specially processed rice with high nutritional value, known for its high energy content, and processed and packed in hygienic conditions.`;
+const avalCopy = (kind: string) =>
+  `${kind} made from premium-quality rice to industry standards, and known for their nutrition, taste and flavour. A quick breakfast with milk, or alongside other dishes.`;
+const podiCopy = (name: string) =>
+  `${name} is processed from a variety of rice, and our quality controllers make sure it is free from impurities. Rich in nutrition, vitamins and iron, and known for its colour, aroma and taste.`;
+const blendPodiCopy = (name: string) =>
+  `${name} is processed from a balanced combination of rice varieties and packed in a hygienic environment, free from moisture and dirt. Chosen by families across the globe for its aroma, taste, purity and health benefits.`;
+const payasamCopy = (dish: string) =>
+  `A ready-to-use mix for ${dish}, one of Kerala's festive delicacies, made for Onam and other celebrations. Rich in taste and aroma, and it makes cooking easy.`;
+
+export const productsContent: Product[] = [
+  // Matta Rice
+  {
+    id: "sorted-vadi",
+    slug: "sorted-vadi",
+    name: "Sorted Vadi",
+    category: "matta-rice",
+    description:
+      "Long-grained Pavizham Sorted Vadi is rich in taste and free from impurities and grime. It is cultivated and processed using natural methods, in line with international norms.",
+    ingredient: "Raw rice",
+    sizes: riceSacks,
+    art: photo("sorted-vadi", 0.12),
   },
   {
-    id: "idli-dosa-rice",
-    slug: "idli-dosa-rice",
-    name: "Idli & Dosa Rice",
-    description: "Milled to the exact texture that makes idlis soft and dosas perfectly crisp.",
-    category: "Breakfast rice",
-    sideNote: ["Traditionally", "processed"],
-    art: { kind: "drawn", color: "red", seal: "P", grain: "white" },
+    id: "sorted-unda",
+    slug: "sorted-unda",
+    name: "Sorted Unda",
+    nameMl: "ഉണ്ട അരി",
+    category: "matta-rice",
+    description: "Pavizham Sorted Unda is a superior-quality matta rice, in steady demand for its quality and durability.",
+    ingredient: "Raw rice",
+    sizes: riceSacks,
+    art: photo("sorted-unda", 0.13),
   },
   {
-    id: "basmati",
-    slug: "basmati",
-    name: "Basmati",
-    description: "Long-grain and aromatic — the pack that shows up for celebrations and Sunday sadya.",
-    category: "Aromatic rice",
-    sideNote: ["Traditionally", "processed"],
-    art: { kind: "drawn", color: "purple", seal: "P", grain: "long" },
+    id: "matta-broken-rice",
+    slug: "matta-broken-rice",
+    name: "Matta Broken Rice",
+    category: "matta-rice",
+    description: "Superior-quality Pavizham Matta Broken Rice, in steady demand for its quality and durability.",
+    ingredient: "Raw rice",
+    sizes: riceSacks,
+    art: { kind: "drawn", color: "red", seal: "P", grain: "red" },
   },
   {
-    id: "rice-flour-podi",
-    slug: "rice-flour-podi",
-    name: "Rice Flour & Podi",
-    description: "Stone-ground flour for puttu, appam and idiyappam, milled fine and even.",
-    category: "Flour & podi",
-    sideNote: ["Traditionally", "processed"],
+    id: "matta-broken-rice-nice",
+    slug: "matta-broken-rice-nice",
+    name: "Matta Broken Rice (Nice)",
+    category: "matta-rice",
+    description:
+      "Rich in taste and free from impurities and grime, this is the broken rice for kanji (rice gruel). Cultivated and processed using natural methods, in line with international norms.",
+    ingredient: "Raw rice",
+    sizes: riceSacks,
+    art: { kind: "drawn", color: "green", seal: "P", grain: "red" },
+  },
+
+  // White Rice
+  {
+    id: "sorted-jaya",
+    slug: "sorted-jaya",
+    name: "Sorted Jaya",
+    category: "white-rice",
+    description: sortedWhite("Jaya"),
+    ingredient: "Raw rice",
+    sizes: ["2 kg", "5 kg", "10 kg", "20 kg", "25 kg", "50 kg"],
+    art: photo("sorted-jaya", 0.12),
+  },
+  {
+    id: "sorted-surekha",
+    slug: "sorted-surekha",
+    name: "Sorted Surekha",
+    category: "white-rice",
+    description: sortedWhite("Surekha"),
+    ingredient: "Raw rice",
+    sizes: whiteRiceSacks,
+    art: photo("sorted-surekha", 0.12),
+  },
+  {
+    id: "sorted-kuruva",
+    slug: "sorted-kuruva",
+    name: "Sorted Kuruva",
+    category: "white-rice",
+    description: sortedWhite("Kuruva"),
+    ingredient: "Raw rice",
+    sizes: whiteRiceSacks,
+    art: photo("sorted-kuruva", 0.12),
+  },
+  {
+    id: "sorted-kranthi",
+    slug: "sorted-kranthi",
+    name: "Sorted Kranthi",
+    category: "white-rice",
+    description: sortedWhite("Kranthi"),
+    ingredient: "Raw rice",
+    sizes: whiteRiceSacks,
+    art: photo("sorted-kranthi", 0.12),
+  },
+  {
+    id: "ponni-rice",
+    slug: "ponni-rice",
+    name: "Ponni Rice",
+    category: "white-rice",
+    ingredient: "Raw rice",
+    sizes: whiteRiceSacks,
+    art: { kind: "drawn", color: "purple", seal: "P", grain: "white" },
+  },
+
+  // Aval (Poha)
+  {
+    id: "roasted-aval",
+    slug: "roasted-aval",
+    name: "Roasted Aval",
+    category: "aval",
+    description: avalCopy("Roasted rice flakes"),
+    ingredient: "Raw rice",
+    sizes: ["500 g"],
+    art: photo("roasted-aval", 0.05),
+  },
+  {
+    id: "matta-aval",
+    slug: "matta-aval",
+    name: "Matta Aval",
+    category: "aval",
+    description: avalCopy("Matta rice flakes"),
+    ingredient: "Raw rice",
+    sizes: ["500 g"],
+    art: photo("matta-aval", 0.05),
+  },
+  {
+    id: "nylon-matta-aval",
+    slug: "nylon-matta-aval",
+    name: "Nylon Matta Aval",
+    category: "aval",
+    description: avalCopy("Matta nylon rice flakes"),
+    ingredient: "Raw rice",
+    sizes: ["500 g"],
+    art: photo("nylon-matta-aval", 0.05),
+  },
+  {
+    id: "white-aval",
+    slug: "white-aval",
+    name: "White Aval",
+    category: "aval",
+    description: avalCopy("White rice flakes"),
+    ingredient: "Raw rice",
+    sizes: ["500 g"],
+    art: photo("white-aval", 0.05),
+  },
+
+  // Wheat Products
+  {
+    id: "broken-wheat",
+    slug: "broken-wheat",
+    name: "Broken Wheat",
+    category: "wheat",
+    description:
+      "Broken (cracked) wheat is made by milling whole raw wheat coarsely: the wheat is cleaned, husked and processed to size. Highly nutritious, with a hearty, warm aroma and a delightful, grainy taste when cooked.",
+    ingredient: "Wheat",
+    sizes: ["500 g", "10 kg", "25 kg", "50 kg"],
+    art: photo("broken-wheat", 0.05),
+  },
+  {
+    id: "wheat-rava",
+    slug: "wheat-rava",
+    name: "Wheat Rava",
+    category: "wheat",
+    description: "Made by milling whole raw wheat coarsely. Highly nutritious, and the base for a delicious upma.",
+    ingredient: "Wheat",
+    sizes: ["500 g", "10 kg", "25 kg", "50 kg"],
+    art: photo("wheat-rava", 0.05),
+  },
+  {
+    id: "whole-wheat-atta",
+    slug: "whole-wheat-atta",
+    name: "Whole Wheat Atta",
+    category: "wheat",
+    description: "Made by milling whole raw wheat finely. Highly nutritious, and makes soft chapathis with a delightful taste.",
+    ingredient: "Wheat",
+    sizes: ["1 kg", "5 kg", "25 kg", "50 kg"],
     art: { kind: "drawn", color: "gold", seal: "P", grain: "flour" },
   },
+
+  // Rice Products
   {
-    id: "rice-flakes",
-    slug: "rice-flakes",
-    name: "Rice Flakes (Aval)",
-    description: "Light, versatile flakes for a quick breakfast or an evening snack, done right.",
-    category: "Rice flakes",
-    sideNote: ["Traditionally", "processed"],
-    art: { kind: "drawn", color: "green", seal: "A", grain: "flakes" },
+    id: "appam-podi",
+    slug: "appam-podi",
+    name: "Appam Podi",
+    category: "rice-products",
+    description:
+      "Appam is Kerala's favourite breakfast. Pavizham Appam Podi is processed from excellent-quality rice under hygienic conditions, and known for its taste, nutritional value and softness.",
+    ingredient: "Raw rice",
+    sizes: ["500 g", "1 kg"],
+    art: { kind: "drawn", color: "green", seal: "P", grain: "flour" },
   },
   {
-    id: "wellness-blend",
-    slug: "wellness-blend",
-    name: "Wellness Blend",
-    description: "A nutrient-dense grain mix inspired by ancient wellness traditions, for everyday health.",
-    category: "Grain blend",
-    sideNote: ["Traditionally", "processed"],
-    art: { kind: "drawn", color: "red", seal: "W", grain: "mixed" },
+    id: "palappam-podi",
+    slug: "palappam-podi",
+    name: "Palappam Podi",
+    category: "rice-products",
+    description: podiCopy("Pavizham Palappam Podi"),
+    ingredient: "Raw rice",
+    sizes: ["500 g", "1 kg"],
+    art: photo("palappam-podi", 0.05),
+  },
+  {
+    id: "puttu-podi",
+    slug: "puttu-podi",
+    name: "Puttu Podi",
+    category: "rice-products",
+    description: podiCopy("Pavizham Puttu Podi"),
+    ingredient: "Raw rice",
+    sizes: ["500 g", "1 kg"],
+    art: { kind: "drawn", color: "red", seal: "P", grain: "flour" },
+  },
+  {
+    id: "chemba-puttu-podi",
+    slug: "chemba-puttu-podi",
+    name: "Chemba Puttu Podi",
+    category: "rice-products",
+    description: blendPodiCopy("Pavizham Chemba Puttu Podi"),
+    ingredient: "Raw rice",
+    sizes: ["500 g", "1 kg"],
+    art: photo("chemba-puttu-podi", 0.05),
+  },
+  {
+    id: "dosa-podi",
+    slug: "dosa-podi",
+    name: "Dosa Podi",
+    category: "rice-products",
+    description: blendPodiCopy("Pavizham Dosa Podi"),
+    ingredient: "Raw rice",
+    sizes: ["500 g", "1 kg"],
+    art: photo("dosa-podi", 0.05),
+  },
+  {
+    id: "idli-podi",
+    slug: "idli-podi",
+    name: "Idli Podi",
+    category: "rice-products",
+    description:
+      "A ready-to-use idli powder processed from high-quality, nutritious dhal and rice, packed free of moisture and germs. Pure and unadulterated, with superb taste.",
+    ingredient: "Rice and dhal",
+    sizes: ["500 g", "1 kg"],
+    art: photo("idli-podi", 0.05),
+  },
+
+  // Other Products
+  {
+    id: "semiya-payasam-mix",
+    slug: "semiya-payasam-mix",
+    name: "Semiya Payasam Mix",
+    category: "other-products",
+    description: payasamCopy("semiya payasam"),
+    ingredient: "Raw rice",
+    sizes: ["200 g"],
+    art: photo("semiya-payasam-mix", 0, "box"),
+  },
+  {
+    id: "palada-mix",
+    slug: "palada-mix",
+    name: "Palada Mix",
+    category: "other-products",
+    description: payasamCopy("palada payasam"),
+    ingredient: "Raw rice",
+    sizes: ["200 g"],
+    art: photo("palada-mix", 0, "box"),
+  },
+  {
+    id: "iodised-salt",
+    slug: "iodised-salt",
+    name: "Iodised Salt",
+    category: "other-products",
+    art: photo("iodised-salt", 0.05),
+  },
+
+  // Pulses
+  {
+    id: "bengal-gram",
+    slug: "bengal-gram",
+    name: "Bengal Gram",
+    category: "pulses",
+    description: "Traditionally processed bengal gram, packed by Pavizham.",
+    art: { kind: "drawn", color: "gold", seal: "P", grain: "red" },
+  },
+  {
+    id: "green-gram",
+    slug: "green-gram",
+    name: "Green Gram",
+    category: "pulses",
+    description: "Traditionally processed green gram, packed by Pavizham.",
+    art: photo("green-gram", 0.09),
+  },
+  {
+    id: "lentil",
+    slug: "lentil",
+    name: "Lentil",
+    category: "pulses",
+    description: "Traditionally processed lentils, packed by Pavizham.",
+    art: photo("lentil", 0.09),
+  },
+
+  // Spice Powders
+  {
+    id: "chilli-powder",
+    slug: "chilli-powder",
+    name: "Chilli Powder",
+    category: "spices",
+    art: photo("chilli-powder", 0.05),
+  },
+  {
+    id: "coriander-powder",
+    slug: "coriander-powder",
+    name: "Coriander Powder",
+    category: "spices",
+    art: photo("coriander-powder", 0.05),
+  },
+  {
+    id: "turmeric-powder",
+    slug: "turmeric-powder",
+    name: "Turmeric Powder",
+    category: "spices",
+    art: photo("turmeric-powder", 0.05),
   },
 ];
 
 export const productsPageContent = {
-  eyebrow: "Our Rice & Grains",
-  title: "Our rice",
-  body: "Every Pavizham pack is parboiled, milled and packed the way Kerala kitchens have trusted for generations.",
-  detailsComingSoon: "Full sizing and nutrition details for this pack are coming soon.",
-  otherProductsTitle: ["The other", "products"],
+  eyebrow: "Rice, grains & more",
+  title: "Our products",
+  body: "Rice, flakes, flours, pulses and spices from Pavizham, packed the way Kerala kitchens have trusted for generations.",
+  detailsComingSoon: "Full details for this pack are coming soon.",
+  categoryEyebrow: "Our products",
+  alsoAvailableTitle: "Also in this range",
+  alsoAvailableNote: "Ask us about these packs",
+  moreInCategoryTitle: "More from",
 };
 
 // ---- Our story ----------------------------------------------------------------
@@ -236,6 +555,8 @@ export type WellnessFeature = {
   body: string;
   /** Product shown (as a turning 3D pack) beside the article. */
   productSlug: string;
+  /** Category the main button opens. */
+  categorySlug: string;
   productCtaLabel: string;
   /** Link to the full article; hidden while it is still "#". */
   articleCtaLabel: string;
@@ -246,8 +567,9 @@ export const wellnessContent: WellnessFeature = {
   eyebrow: 'From "All About Rice"',
   title: "Why Matta Rice deserves a place at your table",
   body: "Modern research is finally confirming what ancient Kerala physicians assumed centuries ago — that unpolished, parboiled rice holds onto more fibre and nutrients than its polished cousins. Here's what that means for your next meal.",
-  productSlug: "matta-rice",
-  productCtaLabel: "Meet Matta Rice",
+  productSlug: "sorted-unda",
+  categorySlug: "matta-rice",
+  productCtaLabel: "Explore Matta Rice",
   articleCtaLabel: "Read the full story",
   articleHref: "#",
 };
@@ -303,10 +625,11 @@ export const footerContent = {
     {
       title: "Products",
       links: [
-        { label: "All Rice & Grains", href: "/products" },
+        { label: "All Products", href: "/products" },
         { label: "Matta Rice", href: "/products/matta-rice" },
-        { label: "Flours & Podi", href: "/products/rice-flour-podi" },
-        { label: "Wellness Blend", href: "/products/wellness-blend" },
+        { label: "White Rice", href: "/products/white-rice" },
+        { label: "Aval (Poha)", href: "/products/aval" },
+        { label: "Rice Products", href: "/products/rice-products" },
       ],
     },
     {

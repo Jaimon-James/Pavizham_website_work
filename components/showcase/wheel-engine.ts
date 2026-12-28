@@ -117,6 +117,12 @@ export function startWheel(opts: WheelEngineOptions): WheelControls {
     opts.onReady();
   }
 
+  // Pouches fade out before they reach the point where the loop wraps round
+  // (half the wheel away), so in a short wheel of three or four products none
+  // is seen jumping from one end to the other. Resting neighbours stay opaque.
+  const edge = Math.min(3.1, N / 2);
+  const fadeW = Math.max(0.2, Math.min(0.6, edge - Math.floor((N - 1) / 2)));
+
   const offsetOf = (i: number) => {
     let o = mod(i - p, N);
     if (o > N / 2) o -= N;
@@ -161,7 +167,7 @@ export function startWheel(opts: WheelEngineOptions): WheelControls {
       const s = 0.6 + 0.4 * Math.exp(-(o * o) / 1.15);
       const bob = reduce ? 0 : Math.sin(time * 1.1 + i * 2.1) * 5 * s;
       const rz = (ang * 180) / Math.PI * 0.85 + (reduce ? 0 : Math.sin(time * 0.8 + i * 1.3) * 1.1);
-      const opacity = started ? clamp((3.1 - ao) / 0.6, 0, 1) : 0;
+      const opacity = started ? clamp((edge - ao) / fadeW, 0, 1) : 0;
       const blur = reduce ? 0 : Math.min(7, ao * 1.5 + Math.abs(vel) * 0.8);
       el.style.transform = `translate3d(${x - L.itemW / 2}px, ${y - L.itemH / 2 + bob}px, 0) rotate(${rz.toFixed(2)}deg) scale(${s.toFixed(4)})`;
       el.style.opacity = opacity.toFixed(3);

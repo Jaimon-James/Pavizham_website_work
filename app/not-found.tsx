@@ -12,7 +12,7 @@ export default function NotFound() {
             Home
           </Link>
           <Link href="/products" className="pv-btn pv-btn-outline">
-            Our rice
+            Our products
           </Link>
         </p>
       </main>

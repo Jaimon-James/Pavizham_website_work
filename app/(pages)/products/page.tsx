@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import CategoryCard from "@/components/CategoryCard";
 import PageHero from "@/components/PageHero";
-import ProductCard from "@/components/ProductCard";
-import { productsContent, productsPageContent } from "@/lib/content";
+import { productCategories, productsPageContent } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Our Rice & Grains",
+  title: "Our Products",
   description: productsPageContent.body,
 };
 
+// Every product category, in the official catalogue's order.
 export default function ProductsPage() {
   return (
     <main>
@@ -16,10 +17,10 @@ export default function ProductsPage() {
         title={productsPageContent.title}
         intro={productsPageContent.body}
       />
-      <ul className="pv-grid">
-        {productsContent.map((product) => (
-          <li key={product.id}>
-            <ProductCard product={product} />
+      <ul className="pv-grid" aria-label="Product categories">
+        {productCategories.map((category) => (
+          <li key={category.slug}>
+            <CategoryCard category={category} />
           </li>
         ))}
       </ul>

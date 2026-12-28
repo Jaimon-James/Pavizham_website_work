@@ -3,7 +3,8 @@
 // predictable answers. Grow `productFaqs` / `generalFaqs` below to cover
 // more questions; the quick-reply chips stay wired to `answers`.
 
-import { newsletterContent, productsContent, whereToBuyContent } from "./content";
+import { getCategory, packSizesLine, productsIn } from "./catalog";
+import { newsletterContent, productCategories, productsContent, whereToBuyContent } from "./content";
 
 export type ChatAnswerKey = "idli" | "chemical" | "buy" | "story";
 
@@ -18,7 +19,7 @@ export const quickReplies: { key: ChatAnswerKey; label: string }[] = [
 ];
 
 export const answers: Record<ChatAnswerKey, string> = {
-  idli: "Our Idli & Dosa Rice is milled specifically for soft idlis and crisp dosas — it's one of our most-loved packs.",
+  idli: "For idlis, Pavizham Idli Rice is part of our White Rice range, and our ready-to-use Idli Podi is made from rice and dhal. For dosas, try our Dosa Podi.",
   chemical:
     "All our rice is parboiled and processed the traditional way, with no artificial polishing agents. Purity is the whole point of Pavizham.",
   buy: whereToBuyContent.body,
@@ -32,23 +33,82 @@ export function fallbackAnswer(): string {
 
 type FaqEntry = { keywords: string[]; answer: string };
 
-// One entry per product so "tell me about basmati" or "what's rice flour
-// good for" gets a real answer, pulled straight from lib/content.ts so
-// there's only one place product copy ever needs to change.
+// Extra words people use for a product, beyond its own name. Everything is
+// pulled from lib/content.ts, so product copy only ever changes there.
 const productKeywords: Record<string, string[]> = {
-  "matta-rice": ["matta"],
-  "idli-dosa-rice": ["idli", "dosa"],
-  basmati: ["basmati"],
-  "rice-flour-podi": ["flour", "podi", "puttu", "appam", "idiyappam"],
-  "rice-flakes": ["flakes", "aval", "poha"],
-  "wellness-blend": ["wellness blend", "grain mix"],
+  "sorted-vadi": ["vadi"],
+  "sorted-unda": ["unda"],
+  "matta-broken-rice": ["matta broken", "broken rice"],
+  "matta-broken-rice-nice": ["broken rice (nice)", "broken rice nice", "kanji", "gruel"],
+  "sorted-jaya": ["jaya"],
+  "sorted-surekha": ["surekha"],
+  "sorted-kuruva": ["kuruva"],
+  "sorted-kranthi": ["kranthi"],
+  "ponni-rice": ["ponni"],
+  "roasted-aval": ["roasted flakes"],
+  "matta-aval": ["matta flakes"],
+  "nylon-matta-aval": ["nylon"],
+  "white-aval": ["white flakes"],
+  "broken-wheat": ["cracked wheat"],
+  "wheat-rava": ["rava", "upma"],
+  "whole-wheat-atta": ["atta", "chapathi", "chapati"],
+  "appam-podi": ["appam"],
+  "palappam-podi": ["palappam"],
+  "puttu-podi": ["puttu"],
+  "chemba-puttu-podi": ["chemba"],
+  "dosa-podi": ["dosa"],
+  "idli-podi": ["idly podi"],
+  "semiya-payasam-mix": ["semiya", "vermicelli"],
+  "palada-mix": ["palada"],
+  "iodised-salt": ["salt"],
+  "bengal-gram": ["chana", "kadala"],
+  "green-gram": ["cherupayar", "moong"],
+  lentil: ["masoor"],
+  "chilli-powder": ["chilli", "chili"],
+  "coriander-powder": ["coriander"],
+  "turmeric-powder": ["turmeric"],
 };
 
-const productFaqs: FaqEntry[] = productsContent
-  .filter((product) => product.slug !== "idli-dosa-rice") // already covered by the "idli" quick-reply answer above
-  .map((product) => ({
-    keywords: productKeywords[product.slug] ?? [product.name.toLowerCase()],
-    answer: `${product.name} — ${product.description}`,
+const productFaqs: FaqEntry[] = productsContent.map((product) => {
+  const category = getCategory(product.category);
+  const range = category ? `our ${category.name} range` : "our range";
+  const sizes = packSizesLine(product);
+  const sizesText = sizes ? ` ${sizes}.` : "";
+  return {
+    keywords: [product.name.toLowerCase(), ...(productKeywords[product.slug] ?? [])],
+    answer: product.description
+      ? `${product.name}, from ${range}: ${product.description}${sizesText}`
+      : `${product.name} is part of ${range}.${sizesText} Ask our team through Contact Us for more details.`,
+  };
+});
+
+// Packs the catalogue lists without a page of their own.
+const alsoAvailableFaqs: FaqEntry[] = productCategories.flatMap((category) =>
+  category.alsoAvailable.map((name) => ({
+    keywords: [name.toLowerCase(), ...(name === "Basmathi Rice" ? ["basmati", "basmathi"] : [])],
+    answer: `${name} is part of our ${category.name} range. Ask our team through Contact Us for pack sizes and availability.`,
+  })),
+);
+
+const categoryKeywords: Record<string, string[]> = {
+  "matta-rice": ["matta", "red rice"],
+  "white-rice": ["white rice"],
+  aval: ["aval", "poha", "rice flakes", "flakes"],
+  wheat: ["wheat"],
+  "rice-products": ["podi", "rice flour", "flour"],
+  "other-products": ["payasam"],
+  pulses: ["pulses", "gram"],
+  spices: ["spice", "masala"],
+};
+
+const categoryFaqs: FaqEntry[] = productCategories
+  .map((category) => ({ category, products: productsIn(category.slug) }))
+  .filter(({ products }) => products.length > 0)
+  .map(({ category, products }) => ({
+    keywords: [category.name.toLowerCase(), ...(categoryKeywords[category.slug] ?? [])],
+    answer:
+      `Our ${category.name} range: ${products.map((p) => p.name).join(", ")}.` +
+      (category.alsoAvailable.length ? ` We also pack ${category.alsoAvailable.join(", ")}.` : ""),
   }));
 
 const generalFaqs: FaqEntry[] = [
@@ -87,14 +147,17 @@ const generalFaqs: FaqEntry[] = [
   },
 ];
 
-// Product-specific matches are checked first so a named product (e.g.
-// "basmati") wins over a loosely-related general keyword.
-const allFaqs: FaqEntry[] = [...productFaqs, ...generalFaqs];
+// The longest matching keyword wins, so "matta aval" finds Matta Aval rather
+// than the Matta Rice range; on a tie, catalogue entries (listed first) win.
+const allFaqs: FaqEntry[] = [...productFaqs, ...alsoAvailableFaqs, ...categoryFaqs, ...generalFaqs];
 
 export function matchMessage(input: string): string {
   const lower = input.toLowerCase();
+  let best: { answer: string; length: number } | null = null;
   for (const faq of allFaqs) {
-    if (faq.keywords.some((keyword) => lower.includes(keyword))) return faq.answer;
+    for (const keyword of faq.keywords) {
+      if (lower.includes(keyword) && (!best || keyword.length > best.length)) best = { answer: faq.answer, length: keyword.length };
+    }
   }
-  return fallbackAnswer();
+  return best?.answer ?? fallbackAnswer();
 }

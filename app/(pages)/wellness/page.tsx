@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import PouchStage from "@/components/showcase/PouchStage";
+import { categoryHref, getCategory } from "@/lib/catalog";
 import { commitmentsContent, productsContent, wellnessContent } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
 
 export default function WellnessPage() {
   const product = productsContent.find((p) => p.slug === wellnessContent.productSlug);
-  if (!product) notFound();
+  const category = getCategory(wellnessContent.categorySlug);
+  if (!product || !category) notFound();
   const tradition = commitmentsContent.find((c) => c.id === "wellness");
 
   return (
@@ -23,11 +25,11 @@ export default function WellnessPage() {
       <section className="pv-feature" aria-labelledby="wellness-feature-title">
         <PouchStage product={product} mode="scroll" className="pv-feature-pouch" />
         <Reveal>
-          <p className="pv-eyebrow">{product.name}</p>
+          <p className="pv-eyebrow">{category.name}</p>
           <h2 id="wellness-feature-title">{wellnessContent.title}</h2>
           <p>{wellnessContent.body}</p>
           <div className="pv-feature-actions">
-            <Link href={`/products/${product.slug}`} className="pv-btn">
+            <Link href={categoryHref(category)} className="pv-btn">
               <span aria-hidden="true">◆</span> {wellnessContent.productCtaLabel}
             </Link>
             {wellnessContent.articleHref !== "#" && (

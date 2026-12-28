@@ -20,6 +20,8 @@ export type PouchSource = {
   image: HTMLImageElement | HTMLCanvasElement;
   /** Fraction of the image height above the bag body (kept flat). */
   bodyTop: number;
+  /** How far the middle bulges forward: a filled bag, or a nearly flat carton. */
+  depth: number;
   roughness: number;
 };
 
@@ -30,7 +32,10 @@ type Entry = {
   source: PouchSource;
 };
 
-function pillowGeometry(aspect: number, bodyTop: number) {
+const POUCH_DEPTH = 0.085;
+const BOX_DEPTH = 0.012;
+
+function pillowGeometry(aspect: number, bodyTop: number, depth: number) {
   const w = aspect;
   const h = 1;
   const geometry = new THREE.PlaneGeometry(w, h, 56, 84);
@@ -39,7 +44,6 @@ function pillowGeometry(aspect: number, bodyTop: number) {
   const bottom = -h / 2;
   const mid = (top + bottom) / 2;
   const half = (top - bottom) / 2;
-  const depth = 0.085;
   for (let i = 0; i < pos.count; i++) {
     const u = Math.abs(pos.getX(i) / (w / 2));
     const v = Math.abs((pos.getY(i) - mid) / half);
@@ -100,7 +104,7 @@ export class PouchRenderer {
       metalness: 0,
     });
     this.entries.set(source.id, {
-      geometry: pillowGeometry(aspect, source.bodyTop),
+      geometry: pillowGeometry(aspect, source.bodyTop, source.depth),
       material,
       texture,
       source,
@@ -212,7 +216,14 @@ export function loadPouchSource(product: Product, fontScope: Element): Promise<P
           img.decoding = "async";
           img.src = art.src;
           await img.decode();
-          return { id: product.id, image: img, bodyTop: art.bodyTop, roughness: 0.62 };
+          const box = art.shape === "box";
+          return {
+            id: product.id,
+            image: img,
+            bodyTop: art.bodyTop,
+            depth: box ? BOX_DEPTH : POUCH_DEPTH,
+            roughness: box ? 0.5 : 0.62,
+          };
         })()
       : (async () => {
           const displayFont = cssFont(fontScope, "--font-marcellus", "Georgia, serif");
@@ -229,7 +240,7 @@ export function loadPouchSource(product: Product, fontScope: Element): Promise<P
             displayFont,
             malayalamFont,
           });
-          return { id: product.id, image, bodyTop: 0.09, roughness: 0.42 };
+          return { id: product.id, image, bodyTop: 0.09, depth: POUCH_DEPTH, roughness: 0.42 };
         })();
   promise.catch(() => sourceCache.delete(product.id));
   sourceCache.set(product.id, promise);
