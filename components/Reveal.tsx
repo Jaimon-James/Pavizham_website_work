@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 // Fades + slides children up into view the first time they cross the
-// viewport, matching the ".reveal" behavior in docs/design-reference.html.
-// Skips straight to the visible state for prefers-reduced-motion. Use this
-// for every section below the hero instead of duplicating scroll logic.
+// viewport. Skips straight to the visible state for prefers-reduced-motion.
+// Use this for content below a page's opening block instead of duplicating
+// scroll logic.
 export default function Reveal({
   children,
   className = "",

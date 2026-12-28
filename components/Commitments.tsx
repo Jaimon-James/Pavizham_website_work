@@ -1,12 +1,6 @@
 import { commitmentsContent, type Commitment } from "@/lib/content";
 import Reveal from "./Reveal";
 
-const panelStyles: Record<Commitment["panel"], { bg: string; text: string; body: string; icon: string }> = {
-  p1: { bg: "bg-brand", text: "text-on-brand", body: "text-on-brand/85", icon: "bg-white/15" },
-  p2: { bg: "bg-gold", text: "text-[#2A2109]", body: "text-[rgba(42,33,9,0.78)]", icon: "bg-black/10" },
-  p3: { bg: "bg-terracotta", text: "text-on-brand", body: "text-on-brand/85", icon: "bg-white/15" },
-};
-
 const icons: Record<Commitment["icon"], React.ReactNode> = {
   purity: (
     <path
@@ -30,30 +24,28 @@ const icons: Record<Commitment["icon"], React.ReactNode> = {
   ),
 };
 
-export default function Commitments() {
+// "Our promise": the commitments as ruled rows on a plum band.
+export default function Commitments({ title }: { title: string }) {
   return (
-    <section id="commitments">
-      {commitmentsContent.map((item) => {
-        const style = panelStyles[item.panel];
-        return (
-          <div key={item.id} className={`flex justify-center px-6 py-[76px] ${style.bg}`}>
-            <Reveal className="grid max-w-[820px] grid-cols-[auto_1fr] items-start gap-7">
-              <div
-                aria-hidden="true"
-                className={`flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-full ${style.icon}`}
-              >
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={style.text}>
+    <section id="promise" className="pv-band pv-on-plum scroll-mt-24" aria-labelledby="promise-title">
+      <h2 id="promise-title" className="pv-section-title">
+        {title}
+      </h2>
+      <ul className="pv-promise-list">
+        {commitmentsContent.map((item) => (
+          <li key={item.id}>
+            <Reveal className="pv-promise-item">
+              <span className="pv-promise-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   {icons[item.icon]}
                 </svg>
-              </div>
-              <div>
-                <h2 className={`text-[clamp(1.8rem,4.2vw,2.6rem)] ${style.text}`}>{item.title}</h2>
-                <p className={`mt-3.5 max-w-[56ch] text-base ${style.body}`}>{item.body}</p>
-              </div>
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
             </Reveal>
-          </div>
-        );
-      })}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -3,7 +3,7 @@
 // predictable answers. Grow `productFaqs` / `generalFaqs` below to cover
 // more questions; the quick-reply chips stay wired to `answers`.
 
-import { newsletterContent, productsContent } from "./content";
+import { newsletterContent, productsContent, whereToBuyContent } from "./content";
 
 export type ChatAnswerKey = "idli" | "chemical" | "buy" | "story";
 
@@ -21,7 +21,7 @@ export const answers: Record<ChatAnswerKey, string> = {
   idli: "Our Idli & Dosa Rice is milled specifically for soft idlis and crisp dosas — it's one of our most-loved packs.",
   chemical:
     "All our rice is parboiled and processed the traditional way, with no artificial polishing agents. Purity is the whole point of Pavizham.",
-  buy: "We currently reach families across the US, UK, Gulf and Australia through partner stores, with more added each quarter. Share your city and our team will follow up.",
+  buy: whereToBuyContent.body,
   story:
     "Pavizham began as one family's promise to Malayalee households abroad: that the taste of home should never be out of reach. Two decades on, that's still the whole story.",
 };
@@ -74,7 +74,7 @@ const generalFaqs: FaqEntry[] = [
   {
     keywords: ["nutrit", "healthy", "fiber", "fibre", "protein"],
     answer:
-      "Our rice is parboiled and minimally processed, which helps it retain more fibre and nutrients than polished alternatives — see the Wellness section for more.",
+      "Our rice is parboiled and minimally processed, which helps it retain more fibre and nutrients than polished alternatives — see our Wellness page for more.",
   },
   {
     keywords: ["contact", "phone", "email", "reach", "call"],

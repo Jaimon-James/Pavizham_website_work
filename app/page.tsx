@@ -1,23 +1,17 @@
-import Hero from "@/components/Hero";
-import StatsStrip from "@/components/StatsStrip";
-import ProductGrid from "@/components/ProductGrid";
-import Commitments from "@/components/Commitments";
-import StoryQuote from "@/components/StoryQuote";
-import WellnessTeaser from "@/components/WellnessTeaser";
-import AwardsStrip from "@/components/AwardsStrip";
-import Newsletter from "@/components/Newsletter";
+import ProductWheel from "@/components/showcase/ProductWheel";
+import { homeContent, productsContent } from "@/lib/content";
 
+// Home is just the full-screen product wheel; everything else lives on its
+// own page, reached from the menu.
 export default function Home() {
   return (
-    <main id="top" className="flex flex-1 flex-col">
-      <Hero />
-      <StatsStrip />
-      <ProductGrid />
-      <Commitments />
-      <StoryQuote />
-      <WellnessTeaser />
-      <AwardsStrip />
-      <Newsletter />
+    <main>
+      <ProductWheel
+        products={productsContent}
+        heading={homeContent.heading}
+        ringText={homeContent.ringText}
+        hint={homeContent.hint}
+      />
     </main>
   );
 }

@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
-import { Big_Shoulders, Karla } from "next/font/google";
+import { Karla, Marcellus, Noto_Serif_Malayalam } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
 import ChatWidget from "@/components/ChatWidget";
+import { siteConfig } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const bigShouldersDisplay = Big_Shoulders({
-  variable: "--font-big-shoulders-display",
+const marcellus = Marcellus({
+  variable: "--font-marcellus",
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
+  weight: "400",
+});
+
+const notoSerifMalayalam = Noto_Serif_Malayalam({
+  variable: "--font-noto-serif-malayalam",
+  subsets: ["malayalam"],
+  weight: ["400", "600"],
 });
 
 const karla = Karla({
@@ -18,19 +24,16 @@ const karla = Karla({
   weight: ["400", "600", "700"],
 });
 
-const description =
-  "Pavizham rice, grains and wellness foods for Malayalee kitchens, wherever in the world they are.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "Pavizham | Grown in Kerala. Trusted in kitchens worldwide.",
     template: "%s | Pavizham",
   },
-  description,
+  description: siteConfig.description,
   openGraph: {
     title: "Pavizham | Grown in Kerala. Trusted in kitchens worldwide.",
-    description,
+    description: siteConfig.description,
     url: "/",
     siteName: "Pavizham",
     locale: "en_US",
@@ -42,12 +45,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bigShouldersDisplay.variable} ${karla.variable} h-full overflow-x-hidden antialiased`}
+      className={`${marcellus.variable} ${notoSerifMalayalam.variable} ${karla.variable} h-full overflow-x-hidden antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-bg text-ink">
+      <body className="flex min-h-full flex-col">
         <SiteHeader />
         {children}
-        <SiteFooter />
         <ChatWidget />
       </body>
     </html>
