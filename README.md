@@ -46,7 +46,7 @@ Lookups shared by the pages, the wheel, the sitemap and the chat widget are in `
 Each product has an `art` field that sets how its 3D pack is drawn:
 
 - **Photo**: `{ kind: "photo", src, bodyTop, shape? }`. A cut-out photo of the real pack with a transparent background, saved in `public/products/`. `bodyTop` is the share of the image height, from the top, taken up by the handle or seal; that part stays flat while the rest of the pack bulges. Use `shape: "box"` for cartons, which stay nearly flat. Most photos are the official ones from pavizhamrice.com. Sorted Unda uses the sharper photo supplied separately.
-- **Drawn**: `{ kind: "drawn", color, seal, grain }`. A placeholder pouch the browser paints itself. Use it until a product has a real photo.
+- **Drawn**: `{ kind: "drawn", color, seal, grain }`. A placeholder pouch the browser paints itself, with the company logo on a cream label. Use it until a product has a real photo.
 
 To give a product a real photo:
 
@@ -55,6 +55,17 @@ To give a product a real photo:
 3. Switch the product's `art` to `kind: "photo"`.
 
 The 3D effect uses [three.js](https://threejs.org). Each pouch is a curved sheet with the image laid over it. Visitors who have asked their device for reduced motion get a still image with no blur or spin.
+
+## Logo
+
+The header, footer, drawn packs and browser icons use the official logo from [pavizhamrice.com](https://www.pavizhamrice.com/images/logo.png). It is kept in `public/brand/` as two images of the same size:
+
+- `pavizham-leaf.png`: the green leaf with the "Pavizham" script.
+- `pavizham-tagline.png`: "nature's goodness." and the TM, in white. The site paints it in the text colour of where it sits: the leaf's dark green on cream, deep plum on the orange menu, cream on the plum footer.
+
+`components/BrandLogo.tsx` stacks the two, and `lib/brand.ts` holds their paths and size. `app/icon.png` (the leaf) and `app/apple-icon.png` (the full logo on cream) are made from the same files.
+
+The official file is only 210 × 118 px, so the logo looks slightly soft on high-resolution screens. With a larger PNG or a vector (SVG) file of the logo from the company, replace the two images (same layout, same split) and update the size in `lib/brand.ts`.
 
 ## Learn More
 

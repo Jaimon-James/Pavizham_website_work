@@ -1,16 +1,18 @@
 import Link from "next/link";
+import BrandLogo from "@/components/BrandLogo";
 import { footerContent, newsletterContent, siteConfig } from "@/lib/content";
 
-// Oversized wordmark on plum, then contact details and link columns.
+// The logo and the oversized Malayalam name on plum, then contact details and
+// link columns.
 export default function SiteFooter() {
   return (
     <footer className="pv-footer pv-on-plum">
-      <p aria-hidden="true">
-        <span className="pv-footer-word">{siteConfig.name}</span>
+      <div className="pv-footer-brand" aria-hidden="true">
+        <BrandLogo className="pv-footer-logo" />
         <span className="pv-footer-ml" lang="ml">
           {siteConfig.nameMl}
         </span>
-      </p>
+      </div>
       <div className="pv-footer-grid">
         <div>
           <h2>Get in touch</h2>

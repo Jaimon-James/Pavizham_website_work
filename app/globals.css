@@ -19,6 +19,7 @@
   --pv-orange-text: #c2470c;
   --pv-menu: #ee6a1c;
   --pv-peach: #f7b58a;
+  --pv-leaf: #006f3f;
   --pv-muted: #6e5a7a;
   --pv-line: rgba(61, 23, 88, 0.2);
   --pv-line-strong: rgba(61, 23, 88, 0.35);
@@ -216,26 +217,34 @@ html[data-menu="open"] .pv-header {
 .pv-header-left {
   justify-self: start;
 }
+/* The official logo (components/BrandLogo.tsx): the leaf image, with the
+   tagline and TM as a mask painted in the current text colour. */
+.pv-brand {
+  position: relative;
+  display: block;
+  aspect-ratio: 202 / 105;
+  forced-color-adjust: none;
+}
+.pv-brand-leaf {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pv-brand-tag {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  -webkit-mask: url("/brand/pavizham-tagline.png") center / 100% 100% no-repeat;
+  mask: url("/brand/pavizham-tagline.png") center / 100% 100% no-repeat;
+}
 .pv-logo {
   justify-self: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: var(--pv-plum);
-  line-height: 1;
+  display: block;
+  border-radius: 6px;
+  color: var(--pv-leaf);
 }
-.pv-logo-word {
-  font-family: var(--pv-display);
-  font-size: clamp(24px, 2.5vw, 36px);
-  letter-spacing: 0.16em;
-  padding-left: 0.16em;
-}
-.pv-logo-ml {
-  margin-top: 6px;
-  font-family: var(--pv-ml);
-  font-size: clamp(14px, 1.25vw, 18px);
-  font-weight: 600;
-  color: var(--pv-orange-text);
+.pv-logo .pv-brand {
+  height: clamp(46px, 4.2vw, 60px);
 }
 .pv-menu-btn {
   justify-self: end;
@@ -265,8 +274,7 @@ html[data-menu="open"] .pv-menu-dot {
   transform: rotate(90deg);
 }
 html[data-menu="open"] .pv-header .pv-pill,
-html[data-menu="open"] .pv-logo,
-html[data-menu="open"] .pv-logo-ml {
+html[data-menu="open"] .pv-logo {
   color: var(--pv-plum-deep);
 }
 html[data-menu="open"] .pv-header .pv-pill:hover,
@@ -283,7 +291,6 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   }
   .pv-logo {
     justify-self: start;
-    align-items: flex-start;
   }
   .pv-menu-btn .pv-pill {
     padding: 0 14px;
@@ -1301,19 +1308,20 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   background: var(--pv-plum);
   color: var(--pv-cream);
 }
-.pv-footer-word {
-  display: block;
-  font-family: var(--pv-display);
-  font-size: clamp(64px, 16vw, 260px);
-  line-height: 0.9;
-  letter-spacing: 0.04em;
-  color: var(--pv-orange);
+.pv-footer-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 18px clamp(24px, 4vw, 64px);
+}
+.pv-footer-logo {
+  height: clamp(80px, 8vw, 105px);
+  color: var(--pv-cream);
 }
 .pv-footer-ml {
-  display: block;
-  margin-top: 0.1em;
   font-family: var(--pv-ml);
-  font-size: clamp(32px, 6vw, 96px);
+  font-size: clamp(48px, 10vw, 168px);
+  line-height: 0.8;
   color: var(--pv-peach);
 }
 .pv-footer-grid {

@@ -1,17 +1,18 @@
 // Draws the illustrated placeholder pouch (front face) into a canvas, used as
 // the 3D renderer's texture until real product photos exist. Same colours and
 // round seal as components/Pouch.tsx, with a product window showing the grain.
+import { brandLogo } from "@/lib/brand";
 import type { PouchColor } from "@/lib/content";
 import type { GrainStyle } from "@/lib/content";
 
 export const ART_W = 720;
 export const ART_H = 1100;
 
-const palettes: Record<PouchColor, { light: string; base: string; dark: string; ink: string; accent: string }> = {
-  green: { light: "#58A468", base: "#3E8A4F", dark: "#1D4527", ink: "#FBF3E8", accent: "#F2C46B" },
-  red: { light: "#DE6E47", base: "#C9532F", dark: "#7A2914", ink: "#FBF3E8", accent: "#FFD08A" },
-  purple: { light: "#9273BC", base: "#7C5AA6", dark: "#3C2659", ink: "#FBF3E8", accent: "#F7A15C" },
-  gold: { light: "#EBC560", base: "#D9AE3F", dark: "#8A6115", ink: "#3D1758", accent: "#7A2914" },
+const palettes: Record<PouchColor, { light: string; base: string; dark: string; ink: string }> = {
+  green: { light: "#58A468", base: "#3E8A4F", dark: "#1D4527", ink: "#FBF3E8" },
+  red: { light: "#DE6E47", base: "#C9532F", dark: "#7A2914", ink: "#FBF3E8" },
+  purple: { light: "#9273BC", base: "#7C5AA6", dark: "#3C2659", ink: "#FBF3E8" },
+  gold: { light: "#EBC560", base: "#D9AE3F", dark: "#8A6115", ink: "#3D1758" },
 };
 
 const grainColours: Record<GrainStyle, string[]> = {
@@ -103,14 +104,46 @@ function drawGrains(ctx: CanvasRenderingContext2D, style: GrainStyle, x: number,
   }
 }
 
+// The official logo's two layers (see lib/brand.ts), already loaded.
+export type BrandLogoImages = { leaf: HTMLImageElement; tagline: HTMLImageElement };
+
 export type DrawnPouchOptions = {
   name: string;
   color: PouchColor;
   seal: string;
   grain: GrainStyle;
   displayFont: string;
-  malayalamFont: string;
+  logo: BrandLogoImages | null;
 };
+
+// The logo on a cream label, the tagline tinted the leaf's dark green.
+function drawLogoLabel(ctx: CanvasRenderingContext2D, logo: BrandLogoImages, centreX: number, top: number) {
+  const w = 320;
+  const h = Math.round((w * brandLogo.height) / brandLogo.width);
+  const padX = 40;
+  const padY = 18;
+  ctx.fillStyle = "#FBF3E8";
+  ctx.beginPath();
+  ctx.roundRect(centreX - w / 2 - padX, top, w + padX * 2, h + padY * 2, 36);
+  ctx.fill();
+
+  const x = centreX - w / 2;
+  const y = top + padY;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(logo.leaf, x, y, w, h);
+  const tint = document.createElement("canvas");
+  tint.width = w;
+  tint.height = h;
+  const tctx = tint.getContext("2d");
+  if (!tctx) return;
+  tctx.imageSmoothingQuality = "high";
+  tctx.drawImage(logo.tagline, 0, 0, w, h);
+  tctx.globalCompositeOperation = "source-in";
+  tctx.fillStyle = brandLogo.green;
+  tctx.fillRect(0, 0, w, h);
+  ctx.drawImage(tint, x, y);
+}
 
 export function drawPouchArt(opts: DrawnPouchOptions): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
@@ -154,17 +187,10 @@ export function drawPouchArt(opts: DrawnPouchOptions): HTMLCanvasElement {
   ctx.fillStyle = "rgba(255,255,255,0.09)";
   for (let y = y0 + 8; y < y0 + 80; y += 8) ctx.fillRect(x0, y, w, 2);
 
-  // Wordmark.
+  // Logo, below the sealed band.
+  if (opts.logo) drawLogoLabel(ctx, opts.logo, W / 2, 116);
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = pal.ink;
-  ctx.font = `72px ${opts.displayFont}`;
-  ctx.letterSpacing = "10px";
-  ctx.fillText("PAVIZHAM", W / 2 + 5, 222);
-  ctx.letterSpacing = "0px";
-  ctx.fillStyle = pal.accent;
-  ctx.font = `600 40px ${opts.malayalamFont}`;
-  ctx.fillText("പവിഴം", W / 2, 282);
 
   // Product window showing the grain.
   const win = { x: 118, y: 330, w: W - 236, h: 320 };

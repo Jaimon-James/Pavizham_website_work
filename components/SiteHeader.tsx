@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import BrandLogo from "@/components/BrandLogo";
 import { siteConfig } from "@/lib/content";
 
-// Fixed header (shop link · wordmark · menu button) and the full-screen menu.
+// Fixed header (shop link · logo · menu button) and the full-screen menu.
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -56,10 +57,7 @@ export default function SiteHeader() {
           {siteConfig.headerCta.label}
         </Link>
         <Link href="/" className="pv-logo" aria-label="Pavizham, home" onClick={close}>
-          <span className="pv-logo-word">{siteConfig.name}</span>
-          <span className="pv-logo-ml" lang="ml" aria-hidden="true">
-            {siteConfig.nameMl}
-          </span>
+          <BrandLogo />
         </Link>
         <button
           ref={buttonRef}

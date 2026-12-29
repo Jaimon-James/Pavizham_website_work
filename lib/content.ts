@@ -10,7 +10,6 @@ export type NavLink = {
 };
 
 export const siteConfig = {
-  name: "PAVIZHAM",
   nameMl: "പവിഴം",
   description:
     "Pavizham rice, grains and wellness foods for Malayalee kitchens, wherever in the world they are.",

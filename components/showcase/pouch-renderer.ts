@@ -7,7 +7,8 @@
 // CSS can position, scale and blur.
 import * as THREE from "three";
 import type { Product } from "@/lib/content";
-import { drawPouchArt } from "./pouch-art";
+import { brandLogo } from "@/lib/brand";
+import { drawPouchArt, type BrandLogoImages } from "./pouch-art";
 
 /** Width / height of every pouch canvas. */
 export const CANVAS_ASPECT = 0.8;
@@ -200,6 +201,28 @@ export function drawFlat(source: PouchSource, target: HTMLCanvasElement, rotY: n
 
 const sourceCache = new Map<string, Promise<PouchSource>>();
 
+async function loadImage(src: string) {
+  const img = new Image();
+  img.decoding = "async";
+  img.src = src;
+  await img.decode();
+  return img;
+}
+
+// Loaded once for all drawn packs. A pack is still drawn, without the logo,
+// if the files fail to load.
+let logoPromise: Promise<BrandLogoImages | null> | null = null;
+function loadBrandLogo() {
+  logoPromise ??= Promise.all([loadImage(brandLogo.leaf), loadImage(brandLogo.tagline)]).then(
+    ([leaf, tagline]) => ({ leaf, tagline }),
+    () => {
+      logoPromise = null;
+      return null;
+    },
+  );
+  return logoPromise;
+}
+
 function cssFont(el: Element, variable: string, fallback: string) {
   const value = getComputedStyle(el).getPropertyValue(variable).trim();
   return value || fallback;
@@ -227,18 +250,17 @@ export function loadPouchSource(product: Product, fontScope: Element): Promise<P
         })()
       : (async () => {
           const displayFont = cssFont(fontScope, "--font-marcellus", "Georgia, serif");
-          const malayalamFont = cssFont(fontScope, "--font-noto-serif-malayalam", "serif");
-          await Promise.all([
-            document.fonts.load(`72px ${displayFont}`, "PAVIZHAM"),
-            document.fonts.load(`600 40px ${malayalamFont}`, "പവിഴം"),
-          ]).catch(() => undefined);
+          const [logo] = await Promise.all([
+            loadBrandLogo(),
+            document.fonts.load(`72px ${displayFont}`, product.name.toUpperCase()).catch(() => undefined),
+          ]);
           const image = drawPouchArt({
             name: product.name,
             color: art.color,
             seal: art.seal,
             grain: art.grain,
             displayFont,
-            malayalamFont,
+            logo,
           });
           return { id: product.id, image, bodyTop: 0.09, depth: POUCH_DEPTH, roughness: 0.42 };
         })();
