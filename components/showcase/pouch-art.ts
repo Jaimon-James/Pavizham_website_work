@@ -116,13 +116,13 @@ export type DrawnPouchOptions = {
   logo: BrandLogoImages | null;
 };
 
-// The logo on a cream label, the tagline tinted the leaf's dark green.
+// The logo on a pale label (the page colour), the tagline tinted the leaf's dark green.
 function drawLogoLabel(ctx: CanvasRenderingContext2D, logo: BrandLogoImages, centreX: number, top: number) {
   const w = 320;
   const h = Math.round((w * brandLogo.height) / brandLogo.width);
   const padX = 40;
   const padY = 18;
-  ctx.fillStyle = "#FBF3E8";
+  ctx.fillStyle = "#F4F7EA";
   ctx.beginPath();
   ctx.roundRect(centreX - w / 2 - padX, top, w + padX * 2, h + padY * 2, 36);
   ctx.fill();
@@ -229,7 +229,7 @@ export function drawPouchArt(opts: DrawnPouchOptions): HTMLCanvasElement {
 
   // Round seal.
   const sealY = H - 150;
-  ctx.fillStyle = "#FBF3E8";
+  ctx.fillStyle = "#F4F7EA";
   ctx.beginPath();
   ctx.arc(W / 2, sealY, 60, 0, Math.PI * 2);
   ctx.fill();

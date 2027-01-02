@@ -42,7 +42,7 @@ export default function WellnessPage() {
       </section>
 
       {tradition && (
-        <section className="pv-band pv-on-plum" aria-labelledby="tradition-title">
+        <section className="pv-band pv-on-dark" aria-labelledby="tradition-title">
           <Reveal className="pv-band-text">
             <h2 id="tradition-title">{tradition.title}</h2>
             <p>{tradition.body}</p>

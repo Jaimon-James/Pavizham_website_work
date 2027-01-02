@@ -1,28 +1,30 @@
 @import "tailwindcss";
 
 /*
-  Pavizham design tokens. Palette taken from the Pavizham pack itself:
-  cream ground, plum (the pack's purple, deepened) and orange.
+  Pavizham design tokens. Palette taken from the company logo's leaf
+  (lib/brand.ts): a pale green-white ground, deep forest green for text and
+  dark sections, the leaf's green, and its lime highlight as the accent.
   Checked contrast pairs:
-    plum on cream 13:1 · plum on card 11.8:1 · --pv-orange-text on cream 4.5:1
-    --pv-orange on plum 4.7:1 · --pv-peach on plum 8.2:1
-    --pv-plum-deep on --pv-menu / --pv-orange 5.4-5.6:1 · cream on --pv-orange-text 4.5:1
-  Focus rings are --pv-orange-text on light grounds and cream on plum.
+    forest on paper 9.5:1 · forest on card 8.7:1 · --pv-green on paper 5.0:1
+    --pv-green on card 4.6:1 · --pv-muted on paper 5.5:1 · --pv-leaf on paper 5.8:1
+    --pv-lime on forest 6.2:1 · --pv-lime-soft on forest 7.9:1 · paper on forest 9.5:1
+    --pv-forest-deep on --pv-menu / --pv-lime 8.5:1 · paper on --pv-green 5.0:1
+  Focus rings are --pv-green on light grounds and paper on forest.
 */
 :root {
-  --pv-cream: #fbf3e8;
-  --pv-card: #f6e6d4;
-  --pv-card-hover: #f2dcc5;
-  --pv-plum: #3d1758;
-  --pv-plum-deep: #2a0e3e;
-  --pv-orange: #f26b1d;
-  --pv-orange-text: #c2470c;
-  --pv-menu: #ee6a1c;
-  --pv-peach: #f7b58a;
+  --pv-paper: #f4f7ea;
+  --pv-card: #e7efd5;
+  --pv-card-hover: #dce8c4;
+  --pv-forest: #0b4a2e;
+  --pv-forest-deep: #06321e;
+  --pv-lime: #b3d644;
+  --pv-green: #037a42;
+  --pv-menu: var(--pv-lime);
+  --pv-lime-soft: #d6ea98;
   --pv-leaf: #006f3f;
-  --pv-muted: #6e5a7a;
-  --pv-line: rgba(61, 23, 88, 0.2);
-  --pv-line-strong: rgba(61, 23, 88, 0.35);
+  --pv-muted: #55685a;
+  --pv-line: rgba(11, 74, 46, 0.2);
+  --pv-line-strong: rgba(11, 74, 46, 0.35);
   --pv-display: var(--font-marcellus), Georgia, serif;
   --pv-body: var(--font-karla), system-ui, sans-serif;
   --pv-ml: var(--font-noto-serif-malayalam), serif;
@@ -30,23 +32,23 @@
   color-scheme: light;
 }
 
-/* The same tokens as Tailwind utilities (bg-plum, text-orange-text, font-display...). */
+/* The same tokens as Tailwind utilities (bg-forest, text-green, font-display...). */
 @theme inline {
-  --color-cream: var(--pv-cream);
+  --color-paper: var(--pv-paper);
   --color-card: var(--pv-card);
-  --color-plum: var(--pv-plum);
-  --color-plum-deep: var(--pv-plum-deep);
-  --color-orange: var(--pv-orange);
-  --color-orange-text: var(--pv-orange-text);
-  --color-peach: var(--pv-peach);
+  --color-forest: var(--pv-forest);
+  --color-forest-deep: var(--pv-forest-deep);
+  --color-lime: var(--pv-lime);
+  --color-green: var(--pv-green);
+  --color-lime-soft: var(--pv-lime-soft);
   --font-display: var(--pv-display);
   --font-body: var(--pv-body);
   --font-ml: var(--pv-ml);
 }
 
 body {
-  background: var(--pv-cream);
-  color: var(--pv-plum);
+  background: var(--pv-paper);
+  color: var(--pv-forest);
   font-family: var(--pv-body);
 }
 
@@ -69,11 +71,11 @@ h3 {
 }
 
 :is(a, button, input, [tabindex]):focus-visible {
-  outline: 3px solid var(--pv-orange-text);
+  outline: 3px solid var(--pv-green);
   outline-offset: 3px;
 }
-.pv-on-plum :is(a, button, input, [tabindex]):focus-visible {
-  outline-color: var(--pv-cream);
+.pv-on-dark :is(a, button, input, [tabindex]):focus-visible {
+  outline-color: var(--pv-paper);
 }
 
 ::placeholder {
@@ -115,15 +117,15 @@ h3 {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--pv-plum);
+  color: var(--pv-forest);
   white-space: nowrap;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
 }
 .pv-pill:hover {
-  background: var(--pv-plum);
-  color: var(--pv-cream);
+  background: var(--pv-forest);
+  color: var(--pv-paper);
 }
 .pv-btn {
   display: inline-flex;
@@ -132,8 +134,8 @@ h3 {
   min-height: 48px;
   padding: 0 24px;
   border-radius: 999px;
-  background: var(--pv-plum);
-  color: var(--pv-cream);
+  background: var(--pv-forest);
+  color: var(--pv-paper);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -141,16 +143,16 @@ h3 {
   transition: background-color 0.2s ease;
 }
 .pv-btn:hover {
-  background: var(--pv-plum-deep);
+  background: var(--pv-forest-deep);
 }
 .pv-btn-outline {
   background: transparent;
-  color: var(--pv-plum);
+  color: var(--pv-forest);
   border: 1.5px solid currentColor;
 }
 .pv-btn-outline:hover {
-  background: var(--pv-plum);
-  color: var(--pv-cream);
+  background: var(--pv-forest);
+  color: var(--pv-paper);
 }
 .pv-eyebrow {
   display: block;
@@ -158,7 +160,7 @@ h3 {
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--pv-orange-text);
+  color: var(--pv-green);
 }
 .pv-eyebrow[lang="ml"] {
   font-family: var(--pv-ml);
@@ -166,7 +168,7 @@ h3 {
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--pv-plum);
+  color: var(--pv-forest);
 }
 .pv-diamond {
   display: block;
@@ -181,10 +183,10 @@ h3 {
   line-height: 0.95;
   text-align: center;
   text-transform: uppercase;
-  color: var(--pv-orange-text);
+  color: var(--pv-green);
 }
-.pv-on-plum .pv-section-title {
-  color: var(--pv-orange);
+.pv-on-dark .pv-section-title {
+  color: var(--pv-lime);
 }
 
 /* ======================= Header ======================= */
@@ -205,7 +207,7 @@ h3 {
   pointer-events: auto;
 }
 .pv-header[data-scrolled="true"] {
-  background: rgba(251, 243, 232, 0.94);
+  background: rgba(244, 247, 234, 0.94);
   backdrop-filter: blur(8px);
   box-shadow: 0 1px 0 var(--pv-line);
 }
@@ -250,12 +252,12 @@ html[data-menu="open"] .pv-header {
   justify-self: end;
   display: flex;
   align-items: center;
-  color: var(--pv-plum);
+  color: var(--pv-forest);
   cursor: pointer;
 }
 .pv-menu-btn:hover .pv-pill {
-  background: var(--pv-plum);
-  color: var(--pv-cream);
+  background: var(--pv-forest);
+  color: var(--pv-paper);
 }
 .pv-menu-dot {
   display: grid;
@@ -264,22 +266,22 @@ html[data-menu="open"] .pv-header {
   height: 40px;
   margin-left: -2px;
   border-radius: 50%;
-  background: var(--pv-orange-text);
-  color: var(--pv-cream);
+  background: var(--pv-green);
+  color: var(--pv-paper);
   font-size: 12px;
   transition: transform 0.4s ease;
 }
 html[data-menu="open"] .pv-menu-dot {
-  background: var(--pv-plum-deep);
+  background: var(--pv-forest-deep);
   transform: rotate(90deg);
 }
 html[data-menu="open"] .pv-header .pv-pill,
 html[data-menu="open"] .pv-logo {
-  color: var(--pv-plum-deep);
+  color: var(--pv-forest-deep);
 }
 html[data-menu="open"] .pv-header .pv-pill:hover,
 html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
-  background: var(--pv-plum-deep);
+  background: var(--pv-forest-deep);
   color: var(--pv-menu);
 }
 @media (max-width: 640px) {
@@ -307,7 +309,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   justify-content: flex-end;
   padding: 130px var(--pv-gutter) clamp(20px, 3svh, 32px);
   background: var(--pv-menu);
-  color: var(--pv-plum-deep);
+  color: var(--pv-forest-deep);
   clip-path: inset(0 0 100% 0);
   visibility: hidden;
   transition:
@@ -320,7 +322,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   transition: clip-path 0.65s cubic-bezier(0.7, 0, 0.2, 1);
 }
 .pv-menu :is(a, button):focus-visible {
-  outline-color: var(--pv-plum-deep);
+  outline-color: var(--pv-forest-deep);
 }
 .pv-menu-list {
   margin: 0;
@@ -328,7 +330,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   list-style: none;
 }
 .pv-menu-list li + li {
-  border-top: 1px solid rgba(42, 14, 62, 0.35);
+  border-top: 1px solid rgba(6, 50, 30, 0.35);
 }
 .pv-menu-link {
   display: flex;
@@ -404,7 +406,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   width: var(--dome);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--pv-plum);
+  background: var(--pv-forest);
   opacity: 0;
   translate: -50% 35svh;
   transition:
@@ -424,7 +426,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
 .pv-ring text {
   font-family: var(--pv-display);
   font-size: 56px;
-  fill: var(--pv-orange);
+  fill: var(--pv-lime);
 }
 .pv-wheel-tabs {
   position: absolute;
@@ -454,12 +456,12 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   padding: 0 16px;
   border: 1.5px solid var(--pv-line-strong);
   border-radius: 999px;
-  background: rgba(251, 243, 232, 0.85);
+  background: rgba(244, 247, 234, 0.85);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--pv-plum);
+  color: var(--pv-forest);
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -468,12 +470,12 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
     color 0.2s ease;
 }
 .pv-wheel-tab:hover {
-  border-color: var(--pv-plum);
+  border-color: var(--pv-forest);
 }
 .pv-wheel-tab[aria-pressed="true"] {
-  border-color: var(--pv-plum);
-  background: var(--pv-plum);
-  color: var(--pv-cream);
+  border-color: var(--pv-forest);
+  background: var(--pv-forest);
+  color: var(--pv-paper);
 }
 @media (max-width: 640px) {
   .pv-wheel-tabs {
@@ -500,7 +502,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   content: "";
   position: absolute;
   inset: 6% 12%;
-  border: 3px solid var(--pv-orange-text);
+  border: 3px solid var(--pv-green);
   border-radius: 28px;
 }
 .pv-wheel-canvas {
@@ -520,14 +522,14 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   margin: 20px 0 0 20px;
   padding: 9px 16px;
   border-radius: 999px;
-  background: var(--pv-cream);
-  color: var(--pv-orange-text);
+  background: var(--pv-paper);
+  color: var(--pv-green);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
-  box-shadow: 0 10px 26px -14px rgba(42, 14, 62, 0.6);
+  box-shadow: 0 10px 26px -14px rgba(6, 50, 30, 0.6);
   pointer-events: none;
   opacity: 0;
   scale: 0.8;
@@ -550,7 +552,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   gap: clamp(12px, 3vw, 40px);
   width: min(90vw, 640px);
   translate: -50% 0;
-  color: var(--pv-cream);
+  color: var(--pv-paper);
   cursor: auto;
   opacity: 0;
   transition: opacity 0.6s ease 0.6s;
@@ -583,7 +585,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   font-family: var(--pv-ml);
   font-size: 0.45em;
   text-transform: none;
-  color: var(--pv-peach);
+  color: var(--pv-lime-soft);
 }
 .pv-caption-tag {
   display: -webkit-box;
@@ -605,7 +607,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--pv-cream);
+  color: var(--pv-paper);
 }
 .pv-caption-link:hover {
   text-decoration: underline;
@@ -617,17 +619,17 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   place-items: center;
   width: 48px;
   height: 48px;
-  border: 1.5px solid rgba(251, 243, 232, 0.7);
+  border: 1.5px solid rgba(244, 247, 234, 0.7);
   border-radius: 50%;
-  color: var(--pv-cream);
+  color: var(--pv-paper);
   cursor: pointer;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
 }
 .pv-round-btn:hover {
-  background: var(--pv-cream);
-  color: var(--pv-plum);
+  background: var(--pv-paper);
+  color: var(--pv-forest);
 }
 .pv-hint {
   position: absolute;
@@ -640,7 +642,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   letter-spacing: 0.16em;
   line-height: 1.6;
   text-transform: uppercase;
-  color: var(--pv-plum);
+  color: var(--pv-forest);
 }
 @media (max-width: 1100px), (max-aspect-ratio: 1/1) {
   .pv-hint {
@@ -671,7 +673,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   font-size: clamp(64px, 12vw, 200px);
   line-height: 0.9;
   text-transform: uppercase;
-  color: var(--pv-orange-text);
+  color: var(--pv-green);
 }
 .pv-page-intro {
   max-width: 58ch;
@@ -692,7 +694,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   font-size: clamp(76px, 15vw, 240px);
   line-height: 0.88;
   text-transform: uppercase;
-  color: var(--pv-orange-text);
+  color: var(--pv-green);
 }
 .pv-product-title[data-size="l"] {
   font-size: clamp(56px, 10.5vw, 170px);
@@ -728,13 +730,13 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   content: "";
   width: 6px;
   height: 6px;
-  background: var(--pv-plum);
+  background: var(--pv-forest);
   rotate: 45deg;
 }
 .pv-crumbs a {
   display: inline-block;
   padding: 6px 0;
-  color: var(--pv-orange-text);
+  color: var(--pv-green);
 }
 .pv-crumbs a:hover {
   text-decoration: underline;
@@ -830,7 +832,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--pv-orange-text);
+  color: var(--pv-green);
 }
 .pv-fact dd {
   margin: 8px 0 0;
@@ -968,19 +970,19 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--pv-plum);
+  color: var(--pv-forest);
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
     color 0.2s ease;
 }
 .pv-cat-link:hover {
-  border-color: var(--pv-plum);
+  border-color: var(--pv-forest);
 }
 .pv-cat-link[aria-current="page"] {
-  border-color: var(--pv-plum);
-  background: var(--pv-plum);
-  color: var(--pv-cream);
+  border-color: var(--pv-forest);
+  background: var(--pv-forest);
+  color: var(--pv-paper);
 }
 .pv-also {
   max-width: 900px;
@@ -992,7 +994,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   font-size: clamp(30px, 3.6vw, 48px);
   line-height: 1.05;
   text-transform: uppercase;
-  color: var(--pv-orange-text);
+  color: var(--pv-green);
 }
 .pv-also-list {
   display: flex;
@@ -1033,7 +1035,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--pv-orange-text);
+  color: var(--pv-green);
 }
 .pv-stats {
   display: grid;
@@ -1057,7 +1059,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   font-size: clamp(52px, 6vw, 92px);
   font-weight: 400;
   line-height: 1;
-  color: var(--pv-orange-text);
+  color: var(--pv-green);
   font-variant-numeric: tabular-nums;
 }
 .pv-stat span {
@@ -1081,8 +1083,8 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
 }
 .pv-band {
   padding: clamp(60px, 11svh, 120px) var(--pv-gutter);
-  background: var(--pv-plum);
-  color: var(--pv-cream);
+  background: var(--pv-forest);
+  color: var(--pv-paper);
 }
 .pv-promise-list {
   max-width: 1200px;
@@ -1096,16 +1098,16 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   gap: clamp(16px, 3vw, 40px);
   align-items: start;
   padding: 34px 0;
-  border-top: 1px solid rgba(251, 243, 232, 0.25);
+  border-top: 1px solid rgba(244, 247, 234, 0.25);
 }
 .pv-promise-icon {
   display: grid;
   place-items: center;
   width: 64px;
   height: 64px;
-  border: 1.5px solid rgba(251, 243, 232, 0.45);
+  border: 1.5px solid rgba(244, 247, 234, 0.45);
   border-radius: 50%;
-  color: var(--pv-peach);
+  color: var(--pv-lime-soft);
 }
 .pv-promise-item h3 {
   font-size: clamp(28px, 3vw, 44px);
@@ -1197,7 +1199,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
 .pv-band-text h2 {
   font-size: clamp(36px, 5vw, 72px);
   line-height: 1.05;
-  color: var(--pv-orange);
+  color: var(--pv-lime);
 }
 .pv-band-text p {
   margin-top: 22px;
@@ -1233,7 +1235,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--pv-orange-text);
+  color: var(--pv-green);
 }
 .pv-contact-item dd {
   margin: 10px 0 0;
@@ -1277,16 +1279,16 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   height: 52px;
   padding: 0 20px;
   border-radius: 999px;
-  background: var(--pv-cream);
-  color: var(--pv-plum);
+  background: var(--pv-paper);
+  color: var(--pv-forest);
   font-size: 16px;
 }
 .pv-newsletter-form button {
   height: 52px;
   padding: 0 28px;
   border-radius: 999px;
-  background: var(--pv-orange);
-  color: var(--pv-plum-deep);
+  background: var(--pv-lime);
+  color: var(--pv-forest-deep);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -1294,7 +1296,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   cursor: pointer;
 }
 .pv-newsletter-form button:hover {
-  background: var(--pv-peach);
+  background: var(--pv-lime-soft);
 }
 .pv-newsletter-status {
   min-height: 1.4em;
@@ -1305,8 +1307,8 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
 /* ======================= Footer ======================= */
 .pv-footer {
   padding: clamp(50px, 9svh, 100px) var(--pv-gutter) 28px;
-  background: var(--pv-plum);
-  color: var(--pv-cream);
+  background: var(--pv-forest);
+  color: var(--pv-paper);
 }
 .pv-footer-brand {
   display: flex;
@@ -1316,13 +1318,13 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
 }
 .pv-footer-logo {
   height: clamp(80px, 8vw, 105px);
-  color: var(--pv-cream);
+  color: var(--pv-paper);
 }
 .pv-footer-ml {
   font-family: var(--pv-ml);
   font-size: clamp(48px, 10vw, 168px);
   line-height: 0.8;
-  color: var(--pv-peach);
+  color: var(--pv-lime-soft);
 }
 .pv-footer-grid {
   display: grid;
@@ -1339,7 +1341,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--pv-peach);
+  color: var(--pv-lime-soft);
 }
 .pv-footer-grid ul {
   margin: 0;
@@ -1357,7 +1359,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   gap: 12px;
   margin-top: 40px;
   padding-top: 18px;
-  border-top: 1px solid rgba(251, 243, 232, 0.2);
+  border-top: 1px solid rgba(244, 247, 234, 0.2);
   font-size: 13px;
   opacity: 0.85;
 }
@@ -1380,9 +1382,9 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  background: var(--pv-orange-text);
-  color: var(--pv-cream);
-  box-shadow: 0 18px 40px -18px rgba(42, 14, 62, 0.65);
+  background: var(--pv-green);
+  color: var(--pv-paper);
+  box-shadow: 0 18px 40px -18px rgba(6, 50, 30, 0.65);
   cursor: pointer;
   transition: transform 0.2s ease;
 }
@@ -1401,16 +1403,16 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   overflow: hidden;
   border: 1px solid var(--pv-line);
   border-radius: 22px;
-  background: var(--pv-cream);
-  box-shadow: 0 30px 60px -30px rgba(42, 14, 62, 0.55);
+  background: var(--pv-paper);
+  box-shadow: 0 30px 60px -30px rgba(6, 50, 30, 0.55);
 }
 .pv-chat-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   padding: 16px 12px 14px 18px;
-  background: var(--pv-plum);
-  color: var(--pv-cream);
+  background: var(--pv-forest);
+  color: var(--pv-paper);
 }
 .pv-chat-title {
   display: block;
@@ -1462,8 +1464,8 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
 .pv-chat-msg[data-who="user"] {
   align-self: flex-end;
   border-bottom-right-radius: 4px;
-  background: var(--pv-plum);
-  color: var(--pv-cream);
+  background: var(--pv-forest);
+  color: var(--pv-paper);
 }
 .pv-chat-chips {
   display: flex;
@@ -1505,7 +1507,7 @@ html[data-menu="open"] .pv-menu-btn:hover .pv-pill {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--pv-orange-text);
-  color: var(--pv-cream);
+  background: var(--pv-green);
+  color: var(--pv-paper);
   cursor: pointer;
 }

@@ -1,4 +1,4 @@
-// Opening block for inner pages: small eyebrow, oversized orange title and an
+// Opening block for inner pages: small eyebrow, oversized green title and an
 // optional intro paragraph.
 export default function PageHero({
   eyebrow,

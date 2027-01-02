@@ -79,7 +79,7 @@ export default function ChatWidget() {
       </button>
 
       <div id="chat-panel" hidden={!open} className="pv-chat-panel">
-        <div className="pv-chat-head pv-on-plum">
+        <div className="pv-chat-head pv-on-dark">
           <div>
             <strong className="pv-chat-title">Pavizham Assistant</strong>
             <span className="pv-chat-sub">Usually replies in a few seconds</span>

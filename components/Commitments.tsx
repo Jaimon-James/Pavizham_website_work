@@ -24,10 +24,10 @@ const icons: Record<Commitment["icon"], React.ReactNode> = {
   ),
 };
 
-// "Our promise": the commitments as ruled rows on a plum band.
+// "Our promise": the commitments as ruled rows on a dark green band.
 export default function Commitments({ title }: { title: string }) {
   return (
-    <section id="promise" className="pv-band pv-on-plum scroll-mt-24" aria-labelledby="promise-title">
+    <section id="promise" className="pv-band pv-on-dark scroll-mt-24" aria-labelledby="promise-title">
       <h2 id="promise-title" className="pv-section-title">
         {title}
       </h2>

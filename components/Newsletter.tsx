@@ -6,7 +6,7 @@ import Reveal from "./Reveal";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Newsletter sign-up on a plum band. Front-end only for now: validates the
+// Newsletter sign-up on a dark green band. Front-end only for now: validates the
 // address and thanks the visitor; no email is sent anywhere yet.
 export default function Newsletter() {
   const [email, setEmail] = useState("");
@@ -18,7 +18,7 @@ export default function Newsletter() {
   }
 
   return (
-    <section id="newsletter" className="pv-band pv-newsletter pv-on-plum" aria-labelledby="newsletter-title">
+    <section id="newsletter" className="pv-band pv-newsletter pv-on-dark" aria-labelledby="newsletter-title">
       <Reveal>
         <h2 id="newsletter-title">{newsletterContent.title}</h2>
         <form onSubmit={handleSubmit} noValidate className="pv-newsletter-form">

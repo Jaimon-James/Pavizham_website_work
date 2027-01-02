@@ -76,7 +76,8 @@ export class PouchRenderer {
     this.renderer.setClearColor(0x000000, 0);
     this.camera = new THREE.PerspectiveCamera(FOV, CANVAS_ASPECT, 0.1, 30);
     this.camera.position.set(0, 0, FRAME_H / 2 / Math.tan(THREE.MathUtils.degToRad(FOV / 2)));
-    const ambient = new THREE.HemisphereLight(0xfff8ef, 0x6b4a80, 2.4);
+    // Light from below picks up the green of the dome.
+    const ambient = new THREE.HemisphereLight(0xfff8ef, 0x4f6e55, 2.4);
     const key = new THREE.DirectionalLight(0xffffff, 1.7);
     key.position.set(-1.4, 1.8, 3.2);
     const fill = new THREE.DirectionalLight(0xffe3c8, 0.5);

@@ -36,7 +36,7 @@ function setCategoryHash(slug: string) {
 }
 
 // Full-screen homepage showcase: one category's products ride a wheel in
-// front of a plum dome with rotating lettering; the buttons along the top
+// front of a dark green dome with rotating lettering; the buttons along the top
 // switch category. The motion and 3D live in wheel-engine.ts and
 // pouch-renderer.ts (loaded after the page shows); this component only owns
 // the markup, which stays real links and buttons for keyboard and screen
@@ -182,7 +182,7 @@ export default function ProductWheel({
         <span>◆</span> Discover the product
       </div>
 
-      <div className="pv-caption pv-on-plum" data-no-drag>
+      <div className="pv-caption pv-on-dark" data-no-drag>
         <button
           type="button"
           className="pv-round-btn"
